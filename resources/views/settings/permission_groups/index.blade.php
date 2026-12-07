@@ -1,196 +1,137 @@
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#2563eb';
+    $themeColor2 = $general_setting->theme_color_2 ?? '#1d4ed8';
+@endphp
+
 <x-app-layout>
     <x-slot:title>Kelompok Izin</x-slot:title>
 
-    <div x-data="permissionGroupManagement()" class="space-y-6">
-        
-        <!-- ================= 1. PAGE HEADER (TITLE & TAMBAH DATA SEJAJAR) ================= -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
-            <!-- Left: Breadcrumb, Page Title & Subtitle -->
-            <div class="space-y-2">
-                <!-- Breadcrumb (Pill Style) -->
-                <nav class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-200/90 rounded-xl text-xs font-semibold text-slate-600 shadow-2xs">
-                    <a href="{{ route('dashboard') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5 text-slate-500">
-                        <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-                        </svg>
-                        <span>Home</span>
-                    </a>
-                    <span class="text-slate-300">›</span>
-                    <span class="text-slate-500">Pengaturan</span>
-                    <span class="text-slate-300">›</span>
-                    <span class="text-blue-600 font-bold">Kelompok Izin</span>
-                </nav>
+    <div x-data="permissionGroupManagement()"
+         class="w-full space-y-3.5"
+         style="--theme-color-1: {{ $themeColor1 }}; --theme-color-2: {{ $themeColor2 }};">
 
-                <!-- Page Title -->
-                <div>
-                    <h1 class="text-2xl sm:text-[25px] font-black text-slate-900 tracking-tight">Kelompok Izin (Permission Groups)</h1>
-                    <p class="text-xs text-slate-500 mt-0.5">Kelola kategori pengelompokan modul izin dan hak akses dalam aplikasi.</p>
+        <!-- 1. PAGE TITLE BAR -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 mb-0.5">
+                    <a href="{{ route('dashboard') }}" class="hover:text-slate-600 transition-colors">Home</a>
+                    <span>/</span>
+                    <span>Pengaturan</span>
+                    <span>/</span>
+                    <span class="font-bold" style="color: {{ $themeColor1 }};">Kelompok Izin</span>
                 </div>
+                <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Kelompok Izin (Permission Groups)</h1>
+                <p class="text-xs text-slate-500">Kelola kategori pengelompokan modul izin dan hak akses dalam aplikasi.</p>
             </div>
 
-            <!-- Right: Tombol Tambah Kelompok Baru (Sejajar Judul Halaman) -->
-            <div class="self-start sm:self-center shrink-0">
-                <button type="button" 
+            <div class="shrink-0">
+                <button type="button"
                         @click="openCreateModal()"
-                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-blue-500/20 transition-all cursor-pointer">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M12 5l0 14" />
-                        <path d="M5 12l14 0" />
-                    </svg>
-                    <span>Tambah Kelompok Izin</span>
+                        style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});"
+                        class="inline-flex items-center justify-center gap-1.5 h-[34px] px-4 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Tambah Kelompok</span>
                 </button>
             </div>
         </div>
 
-        <!-- ================= 2. FILTER ROW ================= -->
-        <form method="GET" action="{{ route('permission-groups.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-3 w-full">
-            
-            <!-- 1. Search Fieldset Input -->
-            <fieldset class="flex-1 min-w-[240px] border border-slate-200 focus-within:border-blue-600 rounded-xl px-3.5 pb-2 pt-0.5 transition-all bg-white shadow-2xs">
-                <legend class="text-xs font-semibold text-slate-500 group-focus-within:text-blue-600 px-1.5 transition-colors">Cari Nama Kelompok Izin</legend>
-                <div class="flex items-center gap-2.5 mt-0.5">
-                    <svg class="w-4 h-4 text-slate-400 group-focus-within:text-blue-500 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-                        <path d="M21 21l-6 -6" />
-                    </svg>
-                    <input type="text" 
-                           name="search" 
-                           value="{{ request('search') }}"
-                           placeholder="Ketik nama kelompok..." 
-                           class="w-full text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 bg-transparent border-0 p-0 focus:outline-none focus:ring-0 font-medium leading-relaxed">
+        <!-- 2. FILTER TOOLBAR (NO-LABEL) -->
+        <div class="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs">
+            <form method="GET" action="{{ route('permission-groups.index') }}">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                    <div class="sm:col-span-10 relative">
+                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <input type="text"
+                               name="search"
+                               value="{{ request('search') }}"
+                               placeholder="Cari nama kelompok izin..."
+                               class="w-full h-[34px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                    </div>
+
+                    <div class="sm:col-span-2 flex items-center gap-1.5">
+                        <button type="submit"
+                                style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 transition cursor-pointer">
+                            <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+                            <span>Cari</span>
+                        </button>
+
+                        @if(request('search'))
+                            <a href="{{ route('permission-groups.index') }}"
+                               title="Reset Filter"
+                               class="inline-flex items-center justify-center h-[34px] px-3 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-bold transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </a>
+                        @endif
+                    </div>
                 </div>
-            </fieldset>
+            </form>
+        </div>
 
-            <!-- Tombol Submit Cari & Reset -->
-            <div class="flex items-center gap-2">
-                <button type="submit" 
-                        title="Terapkan Filter"
-                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-900 active:bg-slate-950 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer h-[46px] shrink-0">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-                        <path d="M21 21l-6 -6" />
-                    </svg>
-                    <span>Cari</span>
-                </button>
-
-                @if(request('search'))
-                    <a href="{{ route('permission-groups.index') }}" 
-                       title="Reset Pencarian"
-                       class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer h-[46px] shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
-                            <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
-                        </svg>
-                        <span class="hidden sm:inline">Reset</span>
-                    </a>
-                @endif
-            </div>
-
-        </form>
-
-        <!-- ================= 3. TABLE DATA WITH UNIFIED BLUE HEADER ================= -->
-        <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
-            
-            <!-- Table Container -->
+        <!-- 3. DATA TABLE -->
+        <div class="rounded-xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <!-- Unified Blue Table Header -->
+                <table class="w-full text-left border-collapse whitespace-nowrap">
                     <thead>
-                        <!-- Row 1: Title Banner Section -->
-                        <tr class="bg-blue-600 text-white">
-                            <th colspan="5" class="px-5 sm:px-6 py-4 border-0">
-                                <div class="flex items-center gap-2.5">
-                                    <svg class="w-5 h-5 text-white/90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                        <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
-                                    </svg>
-                                    <span class="font-bold text-sm text-white tracking-wide">Daftar Kelompok Izin</span>
-                                    <span class="ml-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white backdrop-blur-xs">
-                                        {{ $groups->total() }} Kelompok
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="5" class="px-3.5 py-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="folder-key" class="w-3.5 h-3.5 text-white/80"></i>
+                                        <span class="text-xs font-bold">Daftar Kelompok Izin</span>
+                                    </div>
+                                    <span class="text-[11px] font-semibold text-white/80 font-mono-num">
+                                        Total: {{ $groups->total() }} Kelompok
                                     </span>
                                 </div>
                             </th>
                         </tr>
-                        <!-- Row 2: Column Headers -->
-                        <tr class="bg-blue-600 text-white/95 text-xs font-semibold">
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 w-16 border-0">No.</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Nama Kelompok Izin</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Jumlah Hak Akses</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Tanggal Dibuat</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 text-right w-28 border-0">Aksi</th>
+                        <tr class="text-[11px] font-bold uppercase tracking-wider text-white/90" style="background-color: {{ $themeColor2 }};">
+                            <th class="py-2 px-3 w-10 text-center">No</th>
+                            <th class="py-2 px-3">Nama Kelompok Izin</th>
+                            <th class="py-2 px-3 text-center">Jumlah Hak Akses</th>
+                            <th class="py-2 px-3">Dibuat</th>
+                            <th class="py-2 px-3 text-center w-20">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-sm">
-                        @forelse ($groups as $index => $group)
-                            <tr class="hover:bg-slate-50/70 transition-colors group">
-                                <td class="py-4 px-4 sm:px-6 text-xs text-blue-600 font-bold">
-                                    {{ $loop->iteration + $groups->firstItem() - 1 }}
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        @forelse($groups as $idx => $group)
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-1.5 px-3 text-center font-mono-num text-slate-500">
+                                    {{ $groups->firstItem() + $idx }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs shrink-0 border border-blue-100">
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                                <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <div class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors">{{ $group->name }}</div>
-                                            <div class="text-[11px] text-slate-400 font-medium">ID: #GRP-{{ str_pad($group->id, 4, '0', STR_PAD_LEFT) }}</div>
-                                        </div>
-                                    </div>
+                                <td class="py-1.5 px-3">
+                                    <span class="font-bold text-slate-900">{{ $group->name }}</span>
+                                    <span class="ml-1.5 text-[10px] font-mono-num text-slate-400">#GRP-{{ str_pad($group->id, 4, '0', STR_PAD_LEFT) }}</span>
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                                        {{ $group->permissions_count }} Hak Akses
+                                <td class="py-1.5 px-3 text-center">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold font-mono-num bg-blue-50 text-blue-700 border border-blue-200">
+                                        {{ $group->permissions_count }} Izin
                                     </span>
                                 </td>
-                                <td class="py-4 px-4 sm:px-6 text-xs text-slate-500 font-medium">
-                                    {{ $group->created_at ? $group->created_at->translatedFormat('d/m/Y') : '-' }}
-                                    <div class="text-[10px] text-slate-400">{{ $group->created_at ? $group->created_at->diffForHumans() : '' }}</div>
+                                <td class="py-1.5 px-3 font-mono-num text-slate-600">
+                                    {{ $group->created_at ? $group->created_at->format('Y-m-d') : '-' }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6 text-right">
-                                    <div class="flex items-center justify-end gap-1.5">
-                                        <!-- Edit Action Button (Triggers Edit Modal) -->
+                                <td class="py-1.5 px-3">
+                                    <div class="flex items-center justify-center gap-1">
                                         <button type="button"
-                                                @click="openEditModal({{ json_encode([
-                                                    'id' => $group->id,
-                                                    'name' => $group->name,
-                                                ]) }})"
+                                                @click='openEditModal(@json(["id" => $group->id, "name" => $group->name]))'
                                                 title="Edit Kelompok"
-                                                class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer">
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                                <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-                                                <path d="M13.5 6.5l4 4" />
-                                            </svg>
+                                                class="w-6 h-6 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-600 flex items-center justify-center transition cursor-pointer">
+                                            <i data-lucide="pencil" class="w-3 h-3"></i>
                                         </button>
-                                        
-                                        <!-- Delete Action Button -->
-                                        <form method="POST" action="{{ route('permission-groups.destroy', $group) }}" 
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus kelompok izin ini?');" 
-                                              class="inline">
+                                        <form method="POST"
+                                              action="{{ route('permission-groups.destroy', $group) }}"
+                                              class="inline-flex m-0 p-0">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" 
+                                            <button type="button"
+                                                    onclick="confirmDeleteGroup(this.closest('form'), @js($group->name))"
                                                     title="Hapus Kelompok"
-                                                    class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-                                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                                    <path d="M4 7l16 0" />
-                                                    <path d="M10 11l0 6" />
-                                                    <path d="M14 11l0 6" />
-                                                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                                                </svg>
+                                                    class="w-6 h-6 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer">
+                                                <i data-lucide="trash-2" class="w-3 h-3"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -198,15 +139,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="py-12 text-center text-slate-400">
-                                    <div class="flex flex-col items-center justify-center">
-                                        <svg class="w-12 h-12 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                            <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
-                                        </svg>
-                                        <p class="font-bold text-slate-700 text-sm">Tidak ada data kelompok izin ditemukan</p>
-                                        <p class="text-xs text-slate-400 mt-1">Coba sesuaikan kata kunci pencarian Anda.</p>
-                                    </div>
+                                <td colspan="5" class="py-10 text-center text-slate-400 text-xs">
+                                    Tidak ada data kelompok izin ditemukan.
                                 </td>
                             </tr>
                         @endforelse
@@ -214,132 +148,145 @@
                 </table>
             </div>
 
-            <!-- Pagination -->
             @if($groups->hasPages())
-                <div class="p-4 border-t border-slate-100 bg-slate-50/50">
-                    {{ $groups->links() }}
+                <div class="px-3.5 py-2.5 border-t border-slate-100 bg-slate-50/50">
+                    {{ $groups->links('vendor.pagination.v2') }}
                 </div>
             @endif
         </div>
 
-        <!-- ================= 4. MODAL INCLUDES ================= -->
-        <!-- Modal Tambah Kelompok Izin -->
+        <!-- 4. MODAL CREATE & EDIT -->
         @include('settings.permission_groups.create')
-
-        <!-- Modal Edit Kelompok Izin -->
         @include('settings.permission_groups.edit')
-
     </div>
 
-    <!-- ================= 5. ALPINE.JS REALTIME VALIDATION & STATE LOGIC ================= -->
+    @push('scripts')
     <script>
+        function confirmDeleteGroup(form, name) {
+            Swal.fire({
+                title: 'Hapus Kelompok Izin?',
+                text: `Kelompok "${name}" akan dihapus permanen.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                buttonsStyling: false,
+                customClass: {
+                    popup: 'v2-delete-modal rounded-xl',
+                    confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer',
+                    cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold hover:bg-slate-50 transition shadow-2xs cursor-pointer mr-2'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) form.submit();
+            });
+        }
+
         function permissionGroupManagement() {
             return {
                 isCreateModalOpen: {{ ($errors->any() && old('_modal') === 'create') ? 'true' : 'false' }},
-                isEditModalOpen: {{ ($errors->any() && old('_modal') === 'edit') ? 'true' : 'false' }},
+                isCreateBouncing: false,
+                isCreateSubmitting: false,
 
-                // Form State: Create
+                isEditModalOpen: {{ ($errors->any() && old('_modal') === 'edit') ? 'true' : 'false' }},
+                isEditBouncing: false,
+                isEditSubmitting: false,
+
                 createForm: {
                     name: @json(old('_modal') === 'create' ? old('name', '') : ''),
-                    touched: {
-                        name: {{ old('_modal') === 'create' && $errors->has('name') ? 'true' : 'false' }},
-                    },
-                    errors: {
-                        name: @json(old('_modal') === 'create' ? ($errors->first('name') ?? '') : ''),
-                    }
+                    touched: { name: {{ old('_modal') === 'create' && $errors->has('name') ? 'true' : 'false' }} },
+                    errors: { name: @json(old('_modal') === 'create' ? ($errors->first('name') ?? '') : '') }
                 },
 
-                // Form State: Edit
                 editForm: {
                     id: @json(old('_modal') === 'edit' ? old('id', '') : ''),
                     name: @json(old('_modal') === 'edit' ? old('name', '') : ''),
-                    touched: {
-                        name: {{ old('_modal') === 'edit' && $errors->has('name') ? 'true' : 'false' }},
-                    },
-                    errors: {
-                        name: @json(old('_modal') === 'edit' ? ($errors->first('name') ?? '') : ''),
-                    }
+                    touched: { name: {{ old('_modal') === 'edit' && $errors->has('name') ? 'true' : 'false' }} },
+                    errors: { name: @json(old('_modal') === 'edit' ? ($errors->first('name') ?? '') : '') }
                 },
 
-                // Open & Close: Create Modal
+                bounceCreateModal() {
+                    this.isCreateBouncing = true;
+                    setTimeout(() => { this.isCreateBouncing = false; }, 150);
+                },
+
+                bounceEditModal() {
+                    this.isEditBouncing = true;
+                    setTimeout(() => { this.isEditBouncing = false; }, 150);
+                },
+
                 openCreateModal() {
                     this.createForm.name = '';
                     this.createForm.touched = { name: false };
                     this.createForm.errors = { name: '' };
+                    this.isCreateSubmitting = false;
                     this.isCreateModalOpen = true;
+                    this.$nextTick(() => {
+                        if (window.lucide) window.lucide.createIcons();
+                        document.getElementById('create_group_name')?.focus();
+                    });
                 },
 
                 closeCreateModal() {
                     this.isCreateModalOpen = false;
                 },
 
-                // Open & Close: Edit Modal
                 openEditModal(group) {
                     this.editForm.id = group.id;
                     this.editForm.name = group.name;
                     this.editForm.touched = { name: false };
                     this.editForm.errors = { name: '' };
+                    this.isEditSubmitting = false;
                     this.isEditModalOpen = true;
+                    this.$nextTick(() => {
+                        if (window.lucide) window.lucide.createIcons();
+                        document.getElementById('edit_group_name')?.focus();
+                    });
                 },
 
                 closeEditModal() {
                     this.isEditModalOpen = false;
                 },
 
-                // Real-time Validation: Create
-                validateCreate(field) {
-                    this.createForm.touched[field] = true;
-
-                    if (field === 'name') {
-                        if (!this.createForm.name || !this.createForm.name.trim()) {
-                            this.createForm.errors.name = 'Nama kelompok izin wajib diisi.';
-                        } else if (this.createForm.name.trim().length < 2) {
-                            this.createForm.errors.name = 'Nama kelompok izin minimal 2 karakter.';
-                        } else {
-                            this.createForm.errors.name = '';
-                        }
+                validateCreate() {
+                    this.createForm.touched.name = true;
+                    if (!this.createForm.name || !this.createForm.name.trim()) {
+                        this.createForm.errors.name = 'Nama kelompok izin wajib diisi.';
+                    } else {
+                        this.createForm.errors.name = '';
                     }
                 },
 
                 handleCreateSubmit(event) {
-                    this.createForm.touched.name = true;
-                    this.validateCreate('name');
-
+                    this.validateCreate();
                     if (this.createForm.errors.name) {
                         event.preventDefault();
-                        this.$nextTick(() => {
-                            document.getElementById('create_group_name')?.focus();
-                        });
+                        this.$nextTick(() => document.getElementById('create_group_name')?.focus());
+                        return;
                     }
+                    this.isCreateSubmitting = true;
                 },
 
-                // Real-time Validation: Edit
-                validateEdit(field) {
-                    this.editForm.touched[field] = true;
-
-                    if (field === 'name') {
-                        if (!this.editForm.name || !this.editForm.name.trim()) {
-                            this.editForm.errors.name = 'Nama kelompok izin wajib diisi.';
-                        } else if (this.editForm.name.trim().length < 2) {
-                            this.editForm.errors.name = 'Nama kelompok izin minimal 2 karakter.';
-                        } else {
-                            this.editForm.errors.name = '';
-                        }
+                validateEdit() {
+                    this.editForm.touched.name = true;
+                    if (!this.editForm.name || !this.editForm.name.trim()) {
+                        this.editForm.errors.name = 'Nama kelompok izin wajib diisi.';
+                    } else {
+                        this.editForm.errors.name = '';
                     }
                 },
 
                 handleEditSubmit(event) {
-                    this.editForm.touched.name = true;
-                    this.validateEdit('name');
-
+                    this.validateEdit();
                     if (this.editForm.errors.name) {
                         event.preventDefault();
-                        this.$nextTick(() => {
-                            document.getElementById('edit_group_name')?.focus();
-                        });
+                        this.$nextTick(() => document.getElementById('edit_group_name')?.focus());
+                        return;
                     }
+                    this.isEditSubmitting = true;
                 }
             };
         }
     </script>
+    @endpush
 </x-app-layout>

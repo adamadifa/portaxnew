@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Departemen extends Model
+{
+    protected $table = 'hrd_departemen';
+
+    protected $primaryKey = 'kode_dept';
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
+    protected $guarded = [];
+}

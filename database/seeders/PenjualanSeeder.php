@@ -1,0 +1,346 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class PenjualanSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $headers = array (
+  0 => 
+  array (
+    'no_faktur' => 'CRG26D002393',
+    'no_fak_new' => NULL,
+    'tanggal' => '2026-11-27',
+    'kode_pelanggan' => 'TSM-00493',
+    'kode_salesman' => 'STSM04',
+    'kode_akun' => '1-1401',
+    'kode_akun_potongan' => '4-2201',
+    'kode_akun_penyesuaian' => '4-2202',
+    'potongan_aida' => 0,
+    'potongan_swan' => 1125000,
+    'potongan_stick' => 0,
+    'potongan_sp' => 0,
+    'potongan_sambal' => 0,
+    'potongan' => 1125000,
+    'potis_aida' => 0,
+    'potis_swan' => 0,
+    'potis_stick' => 0,
+    'potongan_istimewa' => 0,
+    'peny_aida' => 0,
+    'peny_swan' => 0,
+    'peny_stick' => 0,
+    'penyesuaian' => 0,
+    'ppn' => 0,
+    'jenis_transaksi' => 'K',
+    'jenis_bayar' => 'TP',
+    'jatuh_tempo' => '2026-12-27',
+    'status' => '0',
+    'status_pajak' => 0,
+    'routing' => 'Senin',
+    'signature' => NULL,
+    'tanggal_pelunasan' => NULL,
+    'print' => 0,
+    'id_user' => 1,
+    'keterangan' => NULL,
+    'created_at' => '2026-11-27 21:11:28',
+    'updated_at' => '2026-11-27 21:11:28',
+    'status_batal' => '0',
+    'lock_print' => '0',
+    'kode_akun_ppn' => '24001',
+  ),
+  1 => 
+  array (
+    'no_faktur' => 'CRG26B002456',
+    'no_fak_new' => NULL,
+    'tanggal' => '2026-11-27',
+    'kode_pelanggan' => 'TSM-01117',
+    'kode_salesman' => 'STSM14',
+    'kode_akun' => '1-1401',
+    'kode_akun_potongan' => '4-2201',
+    'kode_akun_penyesuaian' => '4-2202',
+    'potongan_aida' => 0,
+    'potongan_swan' => 1625000,
+    'potongan_stick' => 0,
+    'potongan_sp' => 0,
+    'potongan_sambal' => 0,
+    'potongan' => 1625000,
+    'potis_aida' => 0,
+    'potis_swan' => 0,
+    'potis_stick' => 0,
+    'potongan_istimewa' => 0,
+    'peny_aida' => 0,
+    'peny_swan' => 0,
+    'peny_stick' => 0,
+    'penyesuaian' => 0,
+    'ppn' => 0,
+    'jenis_transaksi' => 'T',
+    'jenis_bayar' => 'TN',
+    'jatuh_tempo' => '2026-12-27',
+    'status' => '1',
+    'status_pajak' => 0,
+    'routing' => 'Selasa',
+    'signature' => NULL,
+    'tanggal_pelunasan' => '2026-11-27',
+    'print' => 0,
+    'id_user' => 1,
+    'keterangan' => NULL,
+    'created_at' => '2026-11-27 21:11:26',
+    'updated_at' => '2026-11-27 21:11:26',
+    'status_batal' => '0',
+    'lock_print' => '0',
+    'kode_akun_ppn' => '24001',
+  ),
+  2 => 
+  array (
+    'no_faktur' => 'IPP26C005512',
+    'no_fak_new' => NULL,
+    'tanggal' => '2026-11-27',
+    'kode_pelanggan' => 'BDG-09433',
+    'kode_salesman' => 'SBDG09',
+    'kode_akun' => '1-1401',
+    'kode_akun_potongan' => '4-2201',
+    'kode_akun_penyesuaian' => '4-2202',
+    'potongan_aida' => 0,
+    'potongan_swan' => 1625000,
+    'potongan_stick' => 0,
+    'potongan_sp' => 0,
+    'potongan_sambal' => 0,
+    'potongan' => 1625000,
+    'potis_aida' => 0,
+    'potis_swan' => 0,
+    'potis_stick' => 0,
+    'potongan_istimewa' => 0,
+    'peny_aida' => 0,
+    'peny_swan' => 0,
+    'peny_stick' => 0,
+    'penyesuaian' => 0,
+    'ppn' => 0,
+    'jenis_transaksi' => 'T',
+    'jenis_bayar' => 'TN',
+    'jatuh_tempo' => '2026-12-27',
+    'status' => '1',
+    'status_pajak' => 0,
+    'routing' => 'Rabu',
+    'signature' => NULL,
+    'tanggal_pelunasan' => '2026-11-27',
+    'print' => 0,
+    'id_user' => 1,
+    'keterangan' => NULL,
+    'created_at' => '2026-11-27 20:55:56',
+    'updated_at' => '2026-11-27 20:55:56',
+    'status_batal' => '0',
+    'lock_print' => '0',
+    'kode_akun_ppn' => '24001',
+  ),
+  3 => 
+  array (
+    'no_faktur' => 'CRG26D002387',
+    'no_fak_new' => NULL,
+    'tanggal' => '2026-11-27',
+    'kode_pelanggan' => 'TSM-03858',
+    'kode_salesman' => 'STSM04',
+    'kode_akun' => '1-1401',
+    'kode_akun_potongan' => '4-2201',
+    'kode_akun_penyesuaian' => '4-2202',
+    'potongan_aida' => 0,
+    'potongan_swan' => 550000,
+    'potongan_stick' => 0,
+    'potongan_sp' => 0,
+    'potongan_sambal' => 0,
+    'potongan' => 550000,
+    'potis_aida' => 0,
+    'potis_swan' => 0,
+    'potis_stick' => 0,
+    'potongan_istimewa' => 0,
+    'peny_aida' => 0,
+    'peny_swan' => 0,
+    'peny_stick' => 0,
+    'penyesuaian' => 0,
+    'ppn' => 0,
+    'jenis_transaksi' => 'T',
+    'jenis_bayar' => 'TN',
+    'jatuh_tempo' => '2026-12-11',
+    'status' => '1',
+    'status_pajak' => 0,
+    'routing' => 'Selasa,Kamis',
+    'signature' => NULL,
+    'tanggal_pelunasan' => '2026-11-27',
+    'print' => 0,
+    'id_user' => 1,
+    'keterangan' => NULL,
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+    'status_batal' => '0',
+    'lock_print' => '0',
+    'kode_akun_ppn' => '24001',
+  ),
+  4 => 
+  array (
+    'no_faktur' => 'CRG26D002386',
+    'no_fak_new' => NULL,
+    'tanggal' => '2026-11-27',
+    'kode_pelanggan' => 'TSM-00494',
+    'kode_salesman' => 'STSM04',
+    'kode_akun' => '1-1401',
+    'kode_akun_potongan' => '4-2201',
+    'kode_akun_penyesuaian' => '4-2202',
+    'potongan_aida' => 2000000,
+    'potongan_swan' => 0,
+    'potongan_stick' => 0,
+    'potongan_sp' => 0,
+    'potongan_sambal' => 0,
+    'potongan' => 2000000,
+    'potis_aida' => 0,
+    'potis_swan' => 0,
+    'potis_stick' => 0,
+    'potongan_istimewa' => 0,
+    'peny_aida' => 0,
+    'peny_swan' => 0,
+    'peny_stick' => 0,
+    'penyesuaian' => 0,
+    'ppn' => 0,
+    'jenis_transaksi' => 'K',
+    'jenis_bayar' => 'TP',
+    'jatuh_tempo' => '2026-12-27',
+    'status' => '0',
+    'status_pajak' => 0,
+    'routing' => 'Selasa,Kamis',
+    'signature' => NULL,
+    'tanggal_pelunasan' => NULL,
+    'print' => 0,
+    'id_user' => 1,
+    'keterangan' => NULL,
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+    'status_batal' => '0',
+    'lock_print' => '0',
+    'kode_akun_ppn' => '24001',
+  ),
+);
+        $details = array (
+  0 => 
+  array (
+    'no_faktur' => 'CRG26B002456',
+    'kode_harga' => 'TOTSM1',
+    'harga_dus' => 46000,
+    'harga_pack' => 0,
+    'harga_pcs' => 2300,
+    'jumlah' => 10000,
+    'subtotal' => 23000000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:26',
+    'updated_at' => '2026-11-27 21:11:26',
+  ),
+  1 => 
+  array (
+    'no_faktur' => 'CRG26D002386',
+    'kode_harga' => 'TOTSM11',
+    'harga_dus' => 504000,
+    'harga_pack' => 21000,
+    'harga_pcs' => 2100,
+    'jumlah' => 36000,
+    'subtotal' => 75600000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+  ),
+  2 => 
+  array (
+    'no_faktur' => 'CRG26D002386',
+    'kode_harga' => 'TOTSM12',
+    'harga_dus' => 660000,
+    'harga_pack' => 0,
+    'harga_pcs' => 18333,
+    'jumlah' => 900,
+    'subtotal' => 16500000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+  ),
+  3 => 
+  array (
+    'no_faktur' => 'CRG26D002386',
+    'kode_harga' => 'TOTSM13',
+    'harga_dus' => 975000,
+    'harga_pack' => 0,
+    'harga_pcs' => 32500,
+    'jumlah' => 750,
+    'subtotal' => 24375000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+  ),
+  4 => 
+  array (
+    'no_faktur' => 'CRG26D002387',
+    'kode_harga' => 'TOTSM1',
+    'harga_dus' => 46000,
+    'harga_pack' => 0,
+    'harga_pcs' => 2300,
+    'jumlah' => 4000,
+    'subtotal' => 9200000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:27',
+    'updated_at' => '2026-11-27 21:11:27',
+  ),
+  5 => 
+  array (
+    'no_faktur' => 'CRG26D002393',
+    'kode_harga' => 'TOTSM1',
+    'harga_dus' => 46000,
+    'harga_pack' => 0,
+    'harga_pcs' => 2300,
+    'jumlah' => 10000,
+    'subtotal' => 23000000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 21:11:28',
+    'updated_at' => '2026-11-27 21:11:28',
+  ),
+  6 => 
+  array (
+    'no_faktur' => 'IPP26C005512',
+    'kode_harga' => 'TOBDG1',
+    'harga_dus' => 46000,
+    'harga_pack' => 0,
+    'harga_pcs' => 2300,
+    'jumlah' => 10000,
+    'subtotal' => 23000000,
+    'status_promosi' => '0',
+    'created_at' => '2026-11-27 20:55:56',
+    'updated_at' => '2026-11-27 20:55:56',
+  ),
+);
+
+        $validPelanggan = DB::table('pelanggan')->pluck('kode_pelanggan')->flip();
+        $validSalesman = DB::table('salesman')->pluck('kode_salesman')->flip();
+        $validHarga = DB::table('produk_harga')->pluck('kode_harga')->flip();
+
+        $insertedFakturs = [];
+        foreach ($headers as $row) {
+            if (! isset($validPelanggan[$row['kode_pelanggan']]) || ! isset($validSalesman[$row['kode_salesman']])) {
+                continue;
+            }
+            $row['id_user'] = 1;
+            DB::table('marketing_penjualan')->updateOrInsert(
+                ['no_faktur' => $row['no_faktur']],
+                $row
+            );
+            $insertedFakturs[$row['no_faktur']] = true;
+        }
+
+        foreach (array_keys($insertedFakturs) as $nf) {
+            DB::table('marketing_penjualan_detail')->where('no_faktur', $nf)->delete();
+        }
+
+        foreach ($details as $dt) {
+            if (! isset($insertedFakturs[$dt['no_faktur']]) || ! isset($validHarga[$dt['kode_harga']])) {
+                continue;
+            }
+            DB::table('marketing_penjualan_detail')->insert($dt);
+        }
+    }
+}

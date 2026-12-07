@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Models\Cabang;
+use App\Models\Regional;
 use App\Models\User;
 use App\Services\RoleService;
 use App\Services\UserService;
@@ -18,33 +20,30 @@ class UserController extends Controller
         public readonly RoleService $roleService
     ) {}
 
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request): View
     {
         $users = $this->userService->getPaginatedList([
             'search' => $request->query('search'),
             'role' => $request->query('role'),
+            'kode_cabang' => $request->query('kode_cabang'),
+            'status' => $request->query('status'),
         ]);
         $roles = $this->roleService->getAllRoles();
+        $cabangs = Cabang::query()->orderBy('kode_cabang')->get();
+        $regionals = Regional::query()->orderBy('kode_regional')->get();
 
-        return view('settings.users.index', compact('users', 'roles'));
+        return view('settings.users.index', compact('users', 'roles', 'cabangs', 'regionals'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create(): View
     {
         $roles = $this->roleService->getAllRoles();
+        $cabangs = Cabang::query()->orderBy('kode_cabang')->get();
+        $regionals = Regional::query()->orderBy('kode_regional')->get();
 
-        return view('settings.users.create', compact('roles'));
+        return view('settings.users.create', compact('roles', 'cabangs', 'regionals'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreUserRequest $request): RedirectResponse
     {
         $this->userService->createUser($request->validated());
@@ -54,19 +53,15 @@ class UserController extends Controller
             ->with('success', 'User berhasil ditambahkan.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(User $user): View
     {
         $roles = $this->roleService->getAllRoles();
+        $cabangs = Cabang::query()->orderBy('kode_cabang')->get();
+        $regionals = Regional::query()->orderBy('kode_regional')->get();
 
-        return view('settings.users.edit', compact('user', 'roles'));
+        return view('settings.users.edit', compact('user', 'roles', 'cabangs', 'regionals'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $this->userService->updateUser($user, $request->validated());
@@ -76,9 +71,6 @@ class UserController extends Controller
             ->with('success', 'Data user berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(User $user): RedirectResponse
     {
         if (auth()->id() === $user->id) {

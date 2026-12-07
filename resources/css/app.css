@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --theme-color-1: #2563eb;
+    --theme-color-2: #1d4ed8;
+}
+
+.font-mono-num {
+    font-variant-numeric: tabular-nums;
+}
+
 [x-cloak] {
     display: none !important;
 }

@@ -1,202 +1,223 @@
+@php
+    $themeColor1 = $general_setting->theme_color_1 ?? '#2563eb';
+    $themeColor2 = $general_setting->theme_color_2 ?? '#1d4ed8';
+@endphp
+
 <x-app-layout>
     <x-slot:title>Data Cabang</x-slot:title>
 
-    <div x-data="cabangManagement()" class="space-y-6">
-        
-        <!-- ================= 1. PAGE HEADER (BREADCRUMB DI ATAS KANAN, JUDUL & TAMBAH DATA SEJAJAR DI BAWAHNYA) ================= -->
-        <div class="space-y-2.5 pb-1">
-            <!-- Row Atas: Breadcrumb Rata Kanan -->
-            <div class="flex justify-end">
-                <nav class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-200/90 rounded-xl text-xs font-semibold text-slate-600 shadow-2xs">
-                    <a href="{{ route('dashboard') }}" class="hover:text-blue-600 transition-colors flex items-center gap-1.5 text-slate-500">
-                        <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
-                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-                        </svg>
-                        <span>Home</span>
-                    </a>
-                    <span class="text-slate-300">›</span>
-                    <span class="text-slate-500">Data Master</span>
-                    <span class="text-slate-300">›</span>
-                    <span class="text-blue-600 font-bold">Cabang</span>
-                </nav>
+    <div x-data="cabangManagement()"
+         class="w-full space-y-3.5"
+         style="--theme-color-1: {{ $themeColor1 }}; --theme-color-2: {{ $themeColor2 }};">
+
+        <!-- ================= 1. PAGE TITLE BAR ================= -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 mb-0.5">
+                    <a href="{{ route('dashboard') }}" class="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Home</a>
+                    <span>/</span>
+                    <span>Data Master</span>
+                    <span>/</span>
+                    <span class="font-bold" style="color: {{ $themeColor1 }};">Cabang</span>
+                </div>
+                <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">Data Cabang Operasional</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Kelola data kantor cabang, legalitas PT, titik koordinat, dan wilayah regional.</p>
             </div>
 
-            <!-- Row Bawah: Judul & Tombol Tambah Data Sejajar -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <!-- Left: Judul & Subtitle -->
-                <div>
-                    <h1 class="text-2xl sm:text-[25px] font-black text-slate-900 tracking-tight">Data Cabang Operasional</h1>
-                    <p class="text-xs text-slate-500 mt-0.5">Kelola data kantor cabang, legalitas PT, titik koordinat, dan wilayah regional.</p>
+            <div class="shrink-0">
+                <button type="button"
+                        @click="openCreateModal()"
+                        style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});"
+                        class="inline-flex items-center justify-center gap-1.5 h-[34px] px-4 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Tambah Cabang</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 2. STATISTIC CARDS STRIP ================= -->
+        <div class="relative overflow-hidden rounded-xl text-white shadow-xs hover:shadow-md transition duration-200"
+             style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});">
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 relative z-10">
+                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
+                    <div class="space-y-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Total Cabang</span>
+                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['total']) }}</span>
+                        <span class="text-[10px] text-white/55 block">Terdaftar di sistem</span>
+                    </div>
+                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
+                        <i data-lucide="building-2" class="w-9 h-9"></i>
+                    </div>
                 </div>
 
-                <!-- Right: Tombol Tambah Cabang -->
-                <div class="self-start sm:self-center shrink-0">
-                    <button type="button" 
-                            @click="openCreateModal()"
-                            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-blue-500/20 transition-all cursor-pointer whitespace-nowrap">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <path d="M12 5l0 14" />
-                            <path d="M5 12l14 0" />
-                        </svg>
-                        <span>Tambah Cabang</span>
-                    </button>
+                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
+                    <div class="space-y-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Cabang Aktif</span>
+                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['aktif']) }}</span>
+                        <span class="text-[10px] text-white/55 block">Beroperasi normal</span>
+                    </div>
+                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
+                        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                    </div>
+                </div>
+
+                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
+                    <div class="space-y-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Wilayah Regional</span>
+                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['total_regional']) }}</span>
+                        <span class="text-[10px] text-white/55 block">Area cakupan</span>
+                    </div>
+                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
+                        <i data-lucide="map" class="w-9 h-9"></i>
+                    </div>
+                </div>
+
+                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
+                    <div class="space-y-0.5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Rata-Rata Radius</span>
+                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['avg_radius']) }} m</span>
+                        <span class="text-[10px] text-white/55 block">Batas area presensi</span>
+                    </div>
+                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
+                        <i data-lucide="radar" class="w-9 h-9"></i>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= 2. FILTER ROW ================= -->
-        <form method="GET" action="{{ route('cabang.index') }}" class="flex flex-col sm:flex-row sm:items-center gap-3 w-full">
-            
-            <!-- 1. Search Fieldset Input -->
-            <fieldset class="flex-1 min-w-[240px] border border-slate-200 focus-within:border-blue-600 rounded-xl px-3.5 pb-2 pt-0.5 transition-all bg-white shadow-2xs">
-                <legend class="text-xs font-semibold text-slate-500 group-focus-within:text-blue-600 px-1.5 transition-colors">Cari Kode / Nama Cabang / PT</legend>
-                <div class="flex items-center gap-2.5 mt-0.5">
-                    <svg class="w-4 h-4 text-slate-400 group-focus-within:text-blue-500 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-                        <path d="M21 21l-6 -6" />
-                    </svg>
-                    <input type="text" 
-                           name="search" 
-                           value="{{ request('search') }}"
-                           placeholder="Ketik kata kunci pencarian..." 
-                           class="w-full text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 bg-transparent border-0 p-0 focus:outline-none focus:ring-0 font-medium leading-relaxed">
+        <!-- ================= 3. FILTER TOOLBAR (NO-LABEL) ================= -->
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 shadow-2xs">
+            <form method="GET" action="{{ route('cabang.index') }}">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+                    <!-- Search Input -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <input type="text"
+                               id="search_search"
+                               name="search"
+                               value="{{ request('search') }}"
+                               placeholder="Cari kode cabang, nama cabang, nama PT, atau domain..."
+                               class="w-full h-[34px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                    </div>
+
+                    <!-- Filter Regional -->
+                    <div class="lg:col-span-4 relative">
+                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <select id="regional_search"
+                                name="regional"
+                                class="w-full h-[34px] pl-8 pr-7 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                            <option value="">Semua Regional</option>
+                            @foreach ($regionals as $r)
+                                <option value="{{ $r->kode_regional }}" {{ request('regional') === $r->kode_regional ? 'selected' : '' }}>
+                                    {{ $r->kode_regional }} - {{ $r->nama_regional }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="lg:col-span-2 flex items-center gap-1.5">
+                        <button type="submit"
+                                style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 h-[34px] px-3.5 rounded-lg text-white text-xs font-bold shadow-xs hover:opacity-90 transition cursor-pointer">
+                            <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+                            <span>Cari</span>
+                        </button>
+
+                        @if(request('search') || request('regional'))
+                            <a href="{{ route('cabang.index') }}"
+                               title="Reset Filter"
+                               class="inline-flex items-center justify-center h-[34px] px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </a>
+                        @endif
+                    </div>
                 </div>
-            </fieldset>
+            </form>
+        </div>
 
-            <!-- Tombol Submit Cari & Reset -->
-            <div class="flex items-center gap-2">
-                <button type="submit" 
-                        title="Terapkan Filter"
-                        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-900 active:bg-slate-950 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer h-[46px] shrink-0">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
-                        <path d="M21 21l-6 -6" />
-                    </svg>
-                    <span>Cari</span>
-                </button>
-
-                @if(request('search'))
-                    <a href="{{ route('cabang.index') }}" 
-                       title="Reset Pencarian"
-                       class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer h-[46px] shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                            <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
-                            <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
-                        </svg>
-                        <span class="hidden sm:inline">Reset</span>
-                    </a>
-                @endif
-            </div>
-
-        </form>
-
-        <!-- ================= 3. TABLE DATA WITH UNIFIED BLUE HEADER ================= -->
-        <div class="bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden">
-            
-            <!-- Table Container -->
+        <!-- ================= 4. DATA TABLE (KOMPAK ~36px) ================= -->
+        <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <!-- Unified Blue Table Header -->
+                <table class="w-full text-left border-collapse whitespace-nowrap">
                     <thead>
-                        <!-- Row 1: Title Banner Section -->
-                        <tr class="bg-blue-600 text-white">
-                            <th colspan="7" class="px-5 sm:px-6 py-4 border-0">
-                                <div class="flex items-center gap-2.5">
-                                    <svg class="w-5 h-5 text-white/90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                        <path d="M3 21l18 0" />
-                                        <path d="M5 21v-14l8 -4v18" />
-                                        <path d="M19 21v-10l-6 -4" />
-                                        <path d="M9 9l0 .01" />
-                                        <path d="M9 12l0 .01" />
-                                        <path d="M9 15l0 .01" />
-                                        <path d="M9 18l0 .01" />
-                                    </svg>
-                                    <span class="font-bold text-sm text-white tracking-wide">Daftar Cabang Perusahaan</span>
-                                    <span class="ml-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white backdrop-blur-xs">
-                                        {{ $cabang->total() }} Cabang
+                        <!-- Baris 1: Strip Judul Tabel -->
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="12" class="px-3.5 py-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-white/80"></i>
+                                        <span class="text-xs font-bold">Daftar Cabang Perusahaan</span>
+                                    </div>
+                                    <span class="text-[11px] font-semibold text-white/80 font-mono-num">
+                                        Total: {{ method_exists($cabang, 'total') ? $cabang->total() : $cabang->count() }} Data
                                     </span>
                                 </div>
                             </th>
                         </tr>
-                        <!-- Row 2: Column Headers -->
-                        <tr class="bg-blue-600 text-white/95 text-xs font-semibold">
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 w-14 border-0">No.</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 w-24 border-0">Kode</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Nama Cabang & Regional</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Badan Usaha / PT</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Domain & Kontak</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 border-0">Koordinat & Radius</th>
-                            <th class="pb-3.5 pt-1 px-4 sm:px-6 text-right w-28 border-0">Aksi</th>
+                        <!-- Baris 2: Header Kolom -->
+                        <tr class="text-[11px] font-bold uppercase tracking-wider text-white/90" style="background-color: {{ $themeColor2 }};">
+                            <th class="py-2 px-3">No</th>
+                            <th class="py-2 px-3">Kode</th>
+                            <th class="py-2 px-3 min-w-[140px]">Nama Cabang</th>
+                            <th class="py-2 px-3">Regional</th>
+                            <th class="py-2 px-3">Kode PT</th>
+                            <th class="py-2 px-3 min-w-[180px]">Nama PT</th>
+                            <th class="py-2 px-3">Telepon</th>
+                            <th class="py-2 px-3">Domain</th>
+                            <th class="py-2 px-3">Koordinat</th>
+                            <th class="py-2 px-3">Radius</th>
+                            <th class="py-2 px-3 text-center">Urutan</th>
+                            <th class="py-2 px-3 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-sm">
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
                         @forelse ($cabang as $d)
-                            <tr class="hover:bg-slate-50/70 transition-colors group">
-                                <td class="py-4 px-4 sm:px-6 text-xs text-blue-600 font-bold">
-                                    {{ $loop->iteration + $cabang->firstItem() - 1 }}
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-1.5 px-3 font-mono-num text-slate-500 dark:text-slate-400">
+                                    {{ $loop->iteration + ($cabang->firstItem() ?? 1) - 1 }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black font-mono bg-blue-50 text-blue-700 border border-blue-100">
+                                <td class="py-1.5 px-3">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold font-mono-num bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                                         {{ $d->kode_cabang }}
                                     </span>
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <div class="flex flex-col">
-                                        <span class="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors">
-                                            {{ strtoupper($d->nama_cabang) }}
-                                        </span>
-                                        <div class="flex items-center gap-1.5 mt-0.5">
-                                            <span class="text-[11px] font-semibold text-slate-500">
-                                                {{ $d->regional->nama_regional ?? $d->kode_regional }}
-                                            </span>
-                                            <span class="text-slate-300">•</span>
-                                            <span class="text-[11px] text-slate-400">Urutan: #{{ $d->urutan }}</span>
-                                        </div>
-                                    </div>
+                                <td class="py-1.5 px-3 font-bold text-slate-800 dark:text-slate-100">
+                                    {{ strtoupper($d->nama_cabang) }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <div class="flex flex-col">
-                                        <span class="font-semibold text-slate-800 text-xs">
-                                            {{ $d->nama_pt ?: '-' }}
-                                        </span>
-                                        @if($d->kode_pt)
-                                            <span class="text-[11px] text-slate-400 font-medium">
-                                                Kode PT: {{ $d->kode_pt }}
-                                            </span>
-                                        @endif
-                                    </div>
+                                <td class="py-1.5 px-3 text-slate-600 dark:text-slate-300">
+                                    {{ $d->regional->nama_regional ?? $d->kode_regional }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <div class="flex flex-col gap-0.5">
-                                        <span class="text-xs text-slate-700 font-medium">
-                                            {{ $d->domain ?: '-' }}
-                                        </span>
-                                        <span class="text-[11px] text-slate-400">
-                                            Telp: {{ $d->telepon_cabang ?: '-' }}
-                                        </span>
-                                    </div>
+                                <td class="py-1.5 px-3 font-mono-num font-semibold text-slate-700 dark:text-slate-300">
+                                    {{ $d->kode_pt ?: '-' }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6">
-                                    <div class="flex flex-col gap-0.5">
-                                        <span class="text-xs font-mono text-slate-600 truncate max-w-[170px]" title="{{ $d->lokasi_cabang }}">
-                                            {{ $d->lokasi_cabang ?: '-' }}
-                                        </span>
-                                        <span class="text-[11px] text-slate-400">
-                                            Radius: {{ $d->radius_cabang }} meter
-                                        </span>
-                                    </div>
+                                <td class="py-1.5 px-3 text-slate-700 dark:text-slate-300">
+                                    {{ $d->nama_pt ?: '-' }}
                                 </td>
-                                <td class="py-4 px-4 sm:px-6 text-right">
-                                    <div class="flex items-center justify-end gap-1.5">
-                                        <!-- Edit Action Button (Triggers Edit Modal) -->
+                                <td class="py-1.5 px-3 font-mono-num text-slate-600 dark:text-slate-400">
+                                    {{ $d->telepon_cabang ?: '-' }}
+                                </td>
+                                <td class="py-1.5 px-3 text-slate-600 dark:text-slate-400">
+                                    {{ $d->domain ?: '-' }}
+                                </td>
+                                <td class="py-1.5 px-3 font-mono-num text-slate-600 dark:text-slate-400">
+                                    {{ $d->lokasi_cabang ?: '-' }}
+                                </td>
+                                <td class="py-1.5 px-3 font-mono-num text-slate-600 dark:text-slate-400">
+                                    {{ $d->radius_cabang ? $d->radius_cabang . ' m' : '-' }}
+                                </td>
+                                <td class="py-1.5 px-3 text-center font-mono-num font-semibold text-slate-600 dark:text-slate-300">
+                                    #{{ $d->urutan }}
+                                </td>
+                                <td class="py-1.5 px-3">
+                                    <div class="flex items-center justify-center gap-1">
                                         <button type="button"
                                                 @click="openEditModal({{ json_encode([
                                                     'kode_cabang' => $d->kode_cabang,
@@ -213,31 +234,20 @@
                                                     'color_marker' => $d->color_marker ?? '#3b82f6',
                                                 ]) }})"
                                                 title="Edit Cabang"
-                                                class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer">
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                                <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-                                                <path d="M13.5 6.5l4 4" />
-                                            </svg>
+                                                class="w-6 h-6 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-600 flex items-center justify-center transition cursor-pointer">
+                                            <i data-lucide="pencil" class="w-3 h-3"></i>
                                         </button>
-                                        
-                                        <!-- Delete Action Button -->
-                                        <form method="POST" action="{{ route('cabang.destroy', $d->kode_cabang) }}" 
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus cabang {{ $d->nama_cabang }} ({{ $d->kode_cabang }})?');" 
-                                              class="inline">
+
+                                        <form method="POST"
+                                              action="{{ route('cabang.destroy', $d->kode_cabang) }}"
+                                              class="inline-flex m-0 p-0 deleteform">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" 
+                                            <button type="button"
+                                                    onclick="confirmDeleteCabang(this.closest('form'), @js($d->nama_cabang), @js($d->kode_cabang))"
                                                     title="Hapus Cabang"
-                                                    class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-                                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                                    <path d="M4 7l16 0" />
-                                                    <path d="M10 11l0 6" />
-                                                    <path d="M14 11l0 6" />
-                                                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                                                </svg>
+                                                    class="btn-delete w-6 h-6 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer">
+                                                <i data-lucide="trash-2" class="w-3 h-3"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -245,16 +255,11 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="py-12 text-center text-slate-400">
-                                    <div class="flex flex-col items-center justify-center">
-                                        <svg class="w-12 h-12 text-slate-300 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                                            <path d="M3 21l18 0" />
-                                            <path d="M5 21v-14l8 -4v18" />
-                                            <path d="M19 21v-10l-6 -4" />
-                                        </svg>
-                                        <p class="font-bold text-slate-700 text-sm">Tidak ada data cabang ditemukan</p>
-                                        <p class="text-xs text-slate-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter regional Anda.</p>
+                                <td colspan="12" class="py-10 text-center text-slate-400">
+                                    <div class="flex flex-col items-center justify-center gap-1.5">
+                                        <i data-lucide="building-2" class="w-8 h-8 text-slate-300 dark:text-slate-600"></i>
+                                        <p class="font-bold text-slate-700 dark:text-slate-300 text-xs">Tidak ada data cabang ditemukan</p>
+                                        <p class="text-[11px] text-slate-400">Coba sesuaikan kata kunci pencarian atau filter regional Anda.</p>
                                     </div>
                                 </td>
                             </tr>
@@ -265,29 +270,63 @@
 
             <!-- Pagination -->
             @if($cabang->hasPages())
-                <div class="p-4 border-t border-slate-100 bg-slate-50/50">
-                    {{ $cabang->links() }}
+                <div class="px-3.5 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                    {{ $cabang->links('vendor.pagination.v2') }}
                 </div>
             @endif
         </div>
 
-        <!-- ================= 4. MODAL INCLUDES ================= -->
-        <!-- Modal Tambah Cabang Baru -->
+        <!-- ================= 5. MODAL INCLUDES ================= -->
         @include('datamaster.cabang.create')
-
-        <!-- Modal Edit Data Cabang -->
         @include('datamaster.cabang.edit')
 
     </div>
 
-    <!-- ================= 5. ALPINE.JS REALTIME VALIDATION & STATE LOGIC ================= -->
+    @push('scripts')
     <script>
+        function confirmDeleteCabang(form, namaCabang, kodeCabang) {
+            Swal.fire({
+                title: 'Hapus Data Cabang?',
+                text: `Cabang ${namaCabang} (${kodeCabang}) akan dihapus permanen dan tidak dapat dipulihkan kembali.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                buttonsStyling: false,
+                customClass: {
+                    popup: 'v2-delete-modal rounded-xl',
+                    confirmButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-xs cursor-pointer',
+                    cancelButton: 'inline-flex items-center justify-center h-[34px] px-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 transition shadow-2xs cursor-pointer mr-2'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        }
+
         function cabangManagement() {
+            const createFieldOrder = [
+                'kode_cabang', 'nama_cabang', 'kode_regional', 'telepon_cabang',
+                'alamat_cabang', 'lokasi_cabang', 'radius_cabang',
+                'kode_pt', 'nama_pt', 'urutan'
+            ];
+
+            const editFieldOrder = [
+                'nama_cabang', 'kode_regional', 'telepon_cabang',
+                'alamat_cabang', 'lokasi_cabang', 'radius_cabang',
+                'kode_pt', 'nama_pt', 'urutan'
+            ];
+
             return {
                 isCreateModalOpen: {{ ($errors->any() && old('_modal') === 'create') ? 'true' : 'false' }},
                 isEditModalOpen: {{ ($errors->any() && old('_modal') === 'edit') ? 'true' : 'false' }},
+                createBouncing: false,
+                editBouncing: false,
+                isSubmittingCreate: false,
+                isSubmittingEdit: false,
 
-                // Form State: Create
                 createForm: {
                     kode_cabang: @json(old('_modal') === 'create' ? old('kode_cabang', '') : ''),
                     nama_cabang: @json(old('_modal') === 'create' ? old('nama_cabang', '') : ''),
@@ -327,7 +366,6 @@
                     }
                 },
 
-                // Form State: Edit
                 editForm: {
                     kode_cabang: @json(old('_modal') === 'edit' ? old('kode_cabang', '') : ''),
                     nama_cabang: @json(old('_modal') === 'edit' ? old('nama_cabang', '') : ''),
@@ -365,8 +403,18 @@
                     }
                 },
 
-                // Open & Close: Create Modal
+                bounceCreateModal() {
+                    this.createBouncing = true;
+                    setTimeout(() => { this.createBouncing = false; }, 150);
+                },
+
+                bounceEditModal() {
+                    this.editBouncing = true;
+                    setTimeout(() => { this.editBouncing = false; }, 150);
+                },
+
                 openCreateModal() {
+                    this.isSubmittingCreate = false;
                     this.createForm = {
                         kode_cabang: '',
                         nama_cabang: '',
@@ -385,7 +433,8 @@
                     };
                     this.isCreateModalOpen = true;
                     this.$nextTick(() => {
-                        document.getElementById('create_kode_cabang')?.focus();
+                        if (window.lucide) window.lucide.createIcons();
+                        document.getElementById('kode_cabang_create')?.focus();
                     });
                 },
 
@@ -393,8 +442,8 @@
                     this.isCreateModalOpen = false;
                 },
 
-                // Open & Close: Edit Modal
                 openEditModal(item) {
+                    this.isSubmittingEdit = false;
                     this.editForm = {
                         kode_cabang: item.kode_cabang,
                         nama_cabang: item.nama_cabang,
@@ -413,7 +462,8 @@
                     };
                     this.isEditModalOpen = true;
                     this.$nextTick(() => {
-                        document.getElementById('edit_nama_cabang')?.focus();
+                        if (window.lucide) window.lucide.createIcons();
+                        document.getElementById('nama_cabang_edit')?.focus();
                     });
                 },
 
@@ -421,148 +471,87 @@
                     this.isEditModalOpen = false;
                 },
 
-                // Real-time Validation: Create
+                validateField(form, field) {
+                    form.touched[field] = true;
+                    const val = form[field] !== null && form[field] !== undefined ? String(form[field]).trim() : '';
+
+                    switch (field) {
+                        case 'kode_cabang':
+                            if (!val) form.errors.kode_cabang = 'Kode cabang wajib diisi.';
+                            else if (val.length !== 3) form.errors.kode_cabang = 'Kode cabang harus tepat 3 karakter.';
+                            else form.errors.kode_cabang = '';
+                            break;
+                        case 'nama_cabang':
+                            form.errors.nama_cabang = !val ? 'Nama cabang wajib diisi.' : '';
+                            break;
+                        case 'alamat_cabang':
+                            form.errors.alamat_cabang = !val ? 'Alamat cabang wajib diisi.' : '';
+                            break;
+                        case 'telepon_cabang':
+                            form.errors.telepon_cabang = !val ? 'Nomor telepon cabang wajib diisi.' : '';
+                            break;
+                        case 'lokasi_cabang':
+                            form.errors.lokasi_cabang = !val ? 'Titik lokasi koordinat cabang wajib diisi.' : '';
+                            break;
+                        case 'radius_cabang':
+                            form.errors.radius_cabang = (!val || Number(val) < 1) ? 'Radius cabang wajib diisi (minimal 1 m).' : '';
+                            break;
+                        case 'kode_regional':
+                            form.errors.kode_regional = !val ? 'Silahkan pilih regional cabang.' : '';
+                            break;
+                        case 'kode_pt':
+                            if (!val) form.errors.kode_pt = 'Kode PT wajib diisi.';
+                            else if (val.length !== 3) form.errors.kode_pt = 'Kode PT harus 3 karakter.';
+                            else form.errors.kode_pt = '';
+                            break;
+                        case 'nama_pt':
+                            form.errors.nama_pt = !val ? 'Nama PT wajib diisi.' : '';
+                            break;
+                        case 'urutan':
+                            form.errors.urutan = (!val || Number(val) < 1) ? 'Urutan wajib diisi (minimal 1).' : '';
+                            break;
+                    }
+                },
+
                 validateCreate(field) {
-                    this.createForm.touched[field] = true;
+                    this.validateField(this.createForm, field);
+                },
 
-                    if (field === 'kode_cabang') {
-                        if (!this.createForm.kode_cabang || !this.createForm.kode_cabang.trim()) {
-                            this.createForm.errors.kode_cabang = 'Kode cabang wajib diisi.';
-                        } else if (this.createForm.kode_cabang.trim().length !== 3) {
-                            this.createForm.errors.kode_cabang = 'Kode cabang harus tepat 3 karakter.';
-                        } else {
-                            this.createForm.errors.kode_cabang = '';
-                        }
-                    }
-
-                    if (field === 'nama_cabang') {
-                        this.createForm.errors.nama_cabang = (!this.createForm.nama_cabang || !this.createForm.nama_cabang.trim()) 
-                            ? 'Nama cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'alamat_cabang') {
-                        this.createForm.errors.alamat_cabang = (!this.createForm.alamat_cabang || !this.createForm.alamat_cabang.trim()) 
-                            ? 'Alamat cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'telepon_cabang') {
-                        this.createForm.errors.telepon_cabang = (!this.createForm.telepon_cabang || !this.createForm.telepon_cabang.trim()) 
-                            ? 'Nomor telepon cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'lokasi_cabang') {
-                        this.createForm.errors.lokasi_cabang = (!this.createForm.lokasi_cabang || !this.createForm.lokasi_cabang.trim()) 
-                            ? 'Titik lokasi koordinat cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'radius_cabang') {
-                        this.createForm.errors.radius_cabang = (!this.createForm.radius_cabang) 
-                            ? 'Radius cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'kode_regional') {
-                        this.createForm.errors.kode_regional = (!this.createForm.kode_regional) 
-                            ? 'Silahkan pilih regional cabang.' : '';
-                    }
-
-                    if (field === 'kode_pt') {
-                        if (!this.createForm.kode_pt || !this.createForm.kode_pt.trim()) {
-                            this.createForm.errors.kode_pt = 'Kode PT wajib diisi.';
-                        } else if (this.createForm.kode_pt.trim().length !== 3) {
-                            this.createForm.errors.kode_pt = 'Kode PT harus 3 karakter.';
-                        } else {
-                            this.createForm.errors.kode_pt = '';
-                        }
-                    }
-
-                    if (field === 'nama_pt') {
-                        this.createForm.errors.nama_pt = (!this.createForm.nama_pt || !this.createForm.nama_pt.trim()) 
-                            ? 'Nama PT wajib diisi.' : '';
-                    }
-
-                    if (field === 'urutan') {
-                        this.createForm.errors.urutan = (!this.createForm.urutan) 
-                            ? 'Urutan wajib diisi.' : '';
-                    }
+                validateEdit(field) {
+                    this.validateField(this.editForm, field);
                 },
 
                 handleCreateSubmit(event) {
-                    ['kode_cabang', 'nama_cabang', 'alamat_cabang', 'telepon_cabang', 'lokasi_cabang', 'radius_cabang', 'kode_regional', 'kode_pt', 'nama_pt', 'urutan'].forEach(f => {
-                        this.validateCreate(f);
-                    });
+                    createFieldOrder.forEach(f => this.validateCreate(f));
+                    const firstError = createFieldOrder.find(f => !!this.createForm.errors[f]);
 
-                    const hasErrors = Object.values(this.createForm.errors).some(err => !!err);
-                    if (hasErrors) {
+                    if (firstError) {
                         event.preventDefault();
-                    }
-                },
-
-                // Real-time Validation: Edit
-                validateEdit(field) {
-                    this.editForm.touched[field] = true;
-
-                    if (field === 'nama_cabang') {
-                        this.editForm.errors.nama_cabang = (!this.editForm.nama_cabang || !this.editForm.nama_cabang.trim()) 
-                            ? 'Nama cabang wajib diisi.' : '';
+                        this.$nextTick(() => {
+                            document.getElementById(`${firstError}_create`)?.focus();
+                        });
+                        return;
                     }
 
-                    if (field === 'alamat_cabang') {
-                        this.editForm.errors.alamat_cabang = (!this.editForm.alamat_cabang || !this.editForm.alamat_cabang.trim()) 
-                            ? 'Alamat cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'telepon_cabang') {
-                        this.editForm.errors.telepon_cabang = (!this.editForm.telepon_cabang || !this.editForm.telepon_cabang.trim()) 
-                            ? 'Nomor telepon cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'lokasi_cabang') {
-                        this.editForm.errors.lokasi_cabang = (!this.editForm.lokasi_cabang || !this.editForm.lokasi_cabang.trim()) 
-                            ? 'Titik lokasi koordinat cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'radius_cabang') {
-                        this.editForm.errors.radius_cabang = (!this.editForm.radius_cabang) 
-                            ? 'Radius cabang wajib diisi.' : '';
-                    }
-
-                    if (field === 'kode_regional') {
-                        this.editForm.errors.kode_regional = (!this.editForm.kode_regional) 
-                            ? 'Silahkan pilih regional cabang.' : '';
-                    }
-
-                    if (field === 'kode_pt') {
-                        if (!this.editForm.kode_pt || !this.editForm.kode_pt.trim()) {
-                            this.editForm.errors.kode_pt = 'Kode PT wajib diisi.';
-                        } else if (this.editForm.kode_pt.trim().length !== 3) {
-                            this.editForm.errors.kode_pt = 'Kode PT harus 3 karakter.';
-                        } else {
-                            this.editForm.errors.kode_pt = '';
-                        }
-                    }
-
-                    if (field === 'nama_pt') {
-                        this.editForm.errors.nama_pt = (!this.editForm.nama_pt || !this.editForm.nama_pt.trim()) 
-                            ? 'Nama PT wajib diisi.' : '';
-                    }
-
-                    if (field === 'urutan') {
-                        this.editForm.errors.urutan = (!this.editForm.urutan) 
-                            ? 'Urutan wajib diisi.' : '';
-                    }
+                    this.isSubmittingCreate = true;
                 },
 
                 handleEditSubmit(event) {
-                    ['nama_cabang', 'alamat_cabang', 'telepon_cabang', 'lokasi_cabang', 'radius_cabang', 'kode_regional', 'kode_pt', 'nama_pt', 'urutan'].forEach(f => {
-                        this.validateEdit(f);
-                    });
+                    editFieldOrder.forEach(f => this.validateEdit(f));
+                    const firstError = editFieldOrder.find(f => !!this.editForm.errors[f]);
 
-                    const hasErrors = Object.values(this.editForm.errors).some(err => !!err);
-                    if (hasErrors) {
+                    if (firstError) {
                         event.preventDefault();
+                        this.$nextTick(() => {
+                            document.getElementById(`${firstError}_edit`)?.focus();
+                        });
+                        return;
                     }
+
+                    this.isSubmittingEdit = true;
                 }
             };
         }
     </script>
+    @endpush
 </x-app-layout>

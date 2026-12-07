@@ -19,6 +19,7 @@
         }
     </style>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 </head>
 <body class="font-sans antialiased bg-[#FAFAFC] text-slate-800 selection:bg-blue-600 selection:text-white">
     <div class="min-h-screen w-full flex" 
@@ -52,10 +53,10 @@
                :class="{
                    'translate-x-0': mobileSidebarOpen, 
                    '-translate-x-full lg:translate-x-0': !mobileSidebarOpen,
-                   'lg:w-20 lg:px-2.5': sidebarCollapsed,
-                   'lg:w-64 xl:w-72 lg:px-5': !sidebarCollapsed
+                   'lg:w-20 lg:px-2': sidebarCollapsed,
+                   'lg:w-64 xl:w-72 lg:px-4': !sidebarCollapsed
                }" 
-               class="fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 p-4 flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out h-screen overflow-y-auto w-64 shadow-xl lg:shadow-none">
+               class="fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 p-3 flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out h-screen overflow-y-auto w-64 shadow-xl lg:shadow-none">
             
             <div>
                 @include('layouts.partials.sidebar-nav')
@@ -150,5 +151,16 @@
             }
         })();
     </script>
+    <!-- Lucide Icons & SweetAlert2 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+    @stack('scripts')
 </body>
 </html>

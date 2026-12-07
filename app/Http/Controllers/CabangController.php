@@ -27,8 +27,9 @@ class CabangController extends Controller
         ]);
 
         $regionals = $this->cabangService->getAllRegional();
+        $stats = $this->cabangService->getStats();
 
-        return view('datamaster.cabang.index', compact('cabang', 'regionals'));
+        return view('datamaster.cabang.index', compact('cabang', 'regionals', 'stats'));
     }
 
     /**

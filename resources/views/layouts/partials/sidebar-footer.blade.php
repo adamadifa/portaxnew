@@ -1,4 +1,4 @@
-<div class="pt-4 border-t border-slate-100">
+<div class="pt-3 border-t border-slate-100">
     <div class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 transition-colors"
          :class="{ 'justify-center': sidebarCollapsed }">
         
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Progress Bar -->
-    <div class="mt-3 px-1" x-show="!sidebarCollapsed">
+    <div class="mt-2 px-1" x-show="!sidebarCollapsed">
         <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden flex">
             <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 64%"></div>
         </div>

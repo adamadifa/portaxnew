@@ -40,6 +40,21 @@ class CabangService
     }
 
     /**
+     * Get summary statistics for cabang.
+     *
+     * @return array<string, int|float>
+     */
+    public function getStats(): array
+    {
+        return [
+            'total' => Cabang::count(),
+            'aktif' => Cabang::where('status_aktif_cabang', '1')->count(),
+            'total_regional' => Regional::count(),
+            'avg_radius' => (int) round(Cabang::avg('radius_cabang') ?? 0),
+        ];
+    }
+
+    /**
      * Get all regional options for dropdowns.
      *
      * @return Collection<int, Regional>

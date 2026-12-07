@@ -16,10 +16,25 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            RoleAndPermissionSeeder::class,
+            UserSeeder::class,
+            RegionalSeeder::class,
+            CabangSeeder::class,
+            KategoriSalesmanSeeder::class,
+            SalesmanSeeder::class,
+            ProdukKategoriSeeder::class,
+            ProdukJenisSeeder::class,
+            ProdukSeeder::class,
+            HargaSeeder::class,
+            HargaSupplierSeeder::class,
+            WilayahSeeder::class,
+            PelangganSeeder::class,
+            SupplierMarketingSeeder::class,
+            PenjualanSeeder::class,
+            PembelianMarketingSeeder::class,
+            CoaSeeder::class,
+            BankSeeder::class,
         ]);
     }
 }
