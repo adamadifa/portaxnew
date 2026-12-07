@@ -19,9 +19,10 @@
         }
     </style>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-[#FAFAFC] text-slate-800 selection:bg-blue-600 selection:text-white">
+<body class="font-sans antialiased bg-[#FAFAFC] text-slate-800 selection:bg-blue-600 selection:text-white overflow-x-hidden">
     <div class="min-h-screen w-full flex" 
          x-data="{ 
              sidebarCollapsed: false, 
@@ -42,27 +43,21 @@
 
         <!-- ================= MASTER SIDEBAR ================= -->
         <aside id="main-sidebar"
-               x-ref="sidebar"
-               x-init="
-                   const savedPos = sessionStorage.getItem('sidebar_scroll_pos');
-                   if (savedPos !== null) {
-                       $el.scrollTop = parseInt(savedPos, 10);
-                   }
-               "
-               @scroll.passive="sessionStorage.setItem('sidebar_scroll_pos', $el.scrollTop)"
                :class="{
                    'translate-x-0': mobileSidebarOpen, 
                    '-translate-x-full lg:translate-x-0': !mobileSidebarOpen,
                    'lg:w-20 lg:px-2': sidebarCollapsed,
                    'lg:w-64 xl:w-72 lg:px-4': !sidebarCollapsed
                }" 
-               class="fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 p-3 flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out h-screen overflow-y-auto w-64 shadow-xl lg:shadow-none">
+               class="fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-slate-200/80 p-3 flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out h-screen overflow-hidden w-64 shadow-xl lg:shadow-none">
             
-            <div>
+            <div class="flex-1 min-h-0 flex flex-col">
                 @include('layouts.partials.sidebar-nav')
             </div>
 
-            @include('layouts.partials.sidebar-footer')
+            <div class="shrink-0">
+                @include('layouts.partials.sidebar-footer')
+            </div>
         </aside>
 
         <!-- ================= MASTER MAIN AREA ================= -->
@@ -135,7 +130,7 @@
     <!-- PERSIST SIDEBAR SCROLL POSITION ACROSS PAGE NAVIGATION -->
     <script>
         (function() {
-            const sidebar = document.getElementById('main-sidebar');
+            const sidebar = document.getElementById('sidebar-nav-scroll');
             if (sidebar) {
                 const savedPos = sessionStorage.getItem('sidebar_scroll_pos');
                 if (savedPos !== null) {
@@ -151,14 +146,67 @@
             }
         })();
     </script>
-    <!-- Lucide Icons & SweetAlert2 -->
+    <!-- jQuery, Select2, Lucide Icons & SweetAlert2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+        window.initPortaxSelect2 = function(root) {
+            if (!window.jQuery || !window.jQuery.fn.select2) return;
+            const $ = window.jQuery;
+            const scope = root instanceof Element ? root : document;
+            const selector = [
+                'select[name="kode_salesman"]',
+                'select[name="kode_cabang"]',
+                'select[name="kode_akun"]',
+                'select[name="kode_akun_dari"]',
+                'select[name="kode_akun_sampai"]',
+                'select[name="kode_pelanggan"]',
+                'select[name="kode_produk"]',
+                'select.select2'
+            ].join(', ');
+
+            scope.querySelectorAll(selector).forEach(function(el) {
+                if (el.closest('template') || el.hasAttribute('data-no-select2')) return;
+                const $el = $(el);
+                if ($el.hasClass('select2-hidden-accessible')) return;
+
+                const isSmall = el.classList.contains('h-[34px]');
+                $el.select2({
+                    width: '100%',
+                    dropdownParent: $(document.body)
+                });
+
+                const $container = $el.next('.select2-container');
+                if (isSmall && $container.length) {
+                    $container.addClass('portax-select2-sm');
+                }
+
+                $el.on('select2:select select2:clear', function() {
+                    if (el._s2Syncing) return;
+                    el._s2Syncing = true;
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                    el._s2Syncing = false;
+                });
+            });
+        };
+
         document.addEventListener('DOMContentLoaded', function() {
             if (window.lucide) {
                 lucide.createIcons();
             }
+            window.initPortaxSelect2(document);
+
+            let s2Raf = null;
+            const observer = new MutationObserver(function() {
+                if (s2Raf) return;
+                s2Raf = requestAnimationFrame(function() {
+                    s2Raf = null;
+                    window.initPortaxSelect2(document);
+                });
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
         });
     </script>
     @stack('scripts')

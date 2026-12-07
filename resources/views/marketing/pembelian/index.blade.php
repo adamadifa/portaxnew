@@ -347,7 +347,8 @@
                                     </template>
                                 </div>
 
-                                <div>
+                                @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                                     <label for="kode_cabang_pemb" class="block text-xs font-bold text-slate-700 mb-1">
                                         Cabang
                                     </label>
@@ -369,6 +370,9 @@
                                         </div>
                                     </div>
                                 </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
@@ -521,7 +525,7 @@
                     no_bukti: '',
                     tanggal: '{{ now()->toDateString() }}',
                     kode_supplier: '',
-                    kode_cabang: '',
+                    kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                     jenis_transaksi: 'T',
                     jenis_bayar: 'TN',
                     rows: [{ kode_produk: '', harga_dus: 0, jumlah: 1 }],
@@ -550,7 +554,7 @@
                         no_bukti: '',
                         tanggal: '{{ now()->toDateString() }}',
                         kode_supplier: '',
-                        kode_cabang: '',
+                        kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                         jenis_transaksi: 'T',
                         jenis_bayar: 'TN',
                         rows: [{ kode_produk: '', harga_dus: 0, jumlah: 1 }],

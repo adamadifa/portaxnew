@@ -224,7 +224,8 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
                         <!-- Cabang -->
-                        <div>
+                        @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                             <label for="kode_cabang_create" class="block text-xs font-bold text-slate-700 mb-1">
                                 Cabang <span class="text-rose-500">*</span>
                             </label>
@@ -259,6 +260,9 @@
                                 </p>
                             </template>
                         </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                         <!-- Salesman -->
                         <div>

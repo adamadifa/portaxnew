@@ -128,7 +128,8 @@
                         </div>
 
                         <!-- Cabang -->
-                        <div>
+                        @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                             <label for="kode_cabang_edit" class="block text-xs font-bold text-slate-700 mb-1">
                                 Cabang <span class="text-rose-500">*</span>
                             </label>
@@ -163,6 +164,9 @@
                                 </p>
                             </template>
                         </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                         <!-- Kategori Salesman -->
                         <div>

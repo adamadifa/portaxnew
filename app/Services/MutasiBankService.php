@@ -50,7 +50,13 @@ class MutasiBankService
      */
     public function getAllBank(): Collection
     {
-        return Bank::orderBy('kode_cabang')->orderBy('nama_bank')->get();
+        $query = Bank::query();
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('kode_cabang')->orderBy('nama_bank')->get();
     }
 
     /**

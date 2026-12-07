@@ -94,7 +94,8 @@
         <div class="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs">
             <form method="GET" action="{{ route('sagudangcabang.index') }}">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
-                    <div class="lg:col-span-3 relative">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="lg:col-span-3 relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                         </div>
@@ -111,6 +112,7 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                         </div>
                     </div>
+@endif
 
                     <div class="lg:col-span-3 relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
@@ -346,7 +348,8 @@
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-start">
-                                <div>
+                                @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                                     <label for="kode_cabang_sa" class="block text-xs font-bold text-slate-700 mb-1">
                                         Cabang <span class="text-rose-500">*</span>
                                     </label>
@@ -377,6 +380,9 @@
                                         </p>
                                     </template>
                                 </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                                 <div>
                                     <label for="bulan_sa" class="block text-xs font-bold text-slate-700 mb-1">
@@ -563,7 +569,7 @@
                 mode: 'create',
                 form: {
                     kode_saldo_awal: '',
-                    kode_cabang: '',
+                    kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                     bulan: '{{ date('n') }}',
                     tahun: '{{ date('Y') }}',
                     kondisi: 'GS',
@@ -582,7 +588,7 @@
                     this.isSubmitting = false;
                     this.form = {
                         kode_saldo_awal: '',
-                        kode_cabang: '',
+                        kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                         bulan: '{{ date('n') }}',
                         tahun: '{{ date('Y') }}',
                         kondisi: 'GS',

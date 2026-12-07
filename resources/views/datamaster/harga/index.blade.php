@@ -103,7 +103,8 @@
                     </div>
 
                     <!-- Filter Cabang -->
-                    <div class="lg:col-span-3 relative">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="lg:col-span-3 relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                         </div>
@@ -121,6 +122,7 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                         </div>
                     </div>
+@endif
 
                     <!-- Filter Kategori Salesman -->
                     <div class="lg:col-span-3 relative">
@@ -471,7 +473,7 @@
                     this.createForm = {
                         kode_harga: '',
                         kode_produk: '',
-                        kode_cabang: '',
+                        kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                         kode_kategori_salesman: '',
                         harga_dus: '',
                         harga_pack: '',

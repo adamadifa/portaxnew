@@ -94,8 +94,13 @@ class PenjualanService
      */
     public function getActiveSalesman(): Collection
     {
-        return Salesman::where('status_aktif_salesman', '1')
-            ->orderBy('kode_cabang')
+        $query = Salesman::where('status_aktif_salesman', '1');
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('kode_cabang')
             ->orderBy('nama_salesman')
             ->get();
     }
@@ -105,9 +110,14 @@ class PenjualanService
      */
     public function getSamplePelanggan(): Collection
     {
-        return Pelanggan::with(['salesman', 'cabang'])
-            ->where('status_aktif_pelanggan', '1')
-            ->orderBy('nama_pelanggan')
+        $query = Pelanggan::with(['salesman', 'cabang'])
+            ->where('status_aktif_pelanggan', '1');
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('nama_pelanggan')
             ->limit(200)
             ->get();
     }
@@ -225,6 +235,29 @@ class PenjualanService
     public function getActiveVouchers(): Collection
     {
         return JenisVoucher::orderBy('id')->get();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, object>
+     */
+    public function getReturByFaktur(string $noFaktur): \Illuminate\Support\Collection
+    {
+        return DB::table('marketing_retur_detail as rd')
+            ->select(
+                'r.tanggal',
+                'r.jenis_retur',
+                'rd.*',
+                'ph.kode_produk',
+                'p.nama_produk',
+                'p.isi_pcs_dus',
+                'p.isi_pcs_pack'
+            )
+            ->join('marketing_retur as r', 'rd.no_retur', '=', 'r.no_retur')
+            ->join('produk_harga as ph', 'rd.kode_harga', '=', 'ph.kode_harga')
+            ->join('produk as p', 'ph.kode_produk', '=', 'p.kode_produk')
+            ->where('r.no_faktur', $noFaktur)
+            ->orderBy('r.tanggal', 'desc')
+            ->get();
     }
 
     /**

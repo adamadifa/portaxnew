@@ -54,7 +54,8 @@
                                class="w-full h-[34px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
                     </div>
 
-                    <div class="lg:col-span-2 relative">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="lg:col-span-2 relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                         </div>
@@ -71,6 +72,7 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                         </div>
                     </div>
+@endif
 
                     <div class="lg:col-span-2 relative">
                         <select name="debet_kredit"
@@ -306,7 +308,8 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div>
+                            @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                                 <label for="kk_cabang" class="block text-xs font-bold text-slate-700 mb-1">
                                     Cabang <span class="text-rose-500">*</span>
                                 </label>
@@ -324,6 +327,9 @@
                                     <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.kode_cabang"></p>
                                 </template>
                             </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                             <div>
                                 <label for="kk_akun" class="block text-xs font-bold text-slate-700 mb-1">
@@ -446,7 +452,7 @@
                     id: null,
                     no_bukti: '',
                     tanggal: '{{ now()->toDateString() }}',
-                    kode_cabang: '',
+                    kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                     kode_akun: '1-1102',
                     debet_kredit: 'K',
                     jumlah: 0,
@@ -476,7 +482,7 @@
                         id: null,
                         no_bukti: '',
                         tanggal: '{{ now()->toDateString() }}',
-                        kode_cabang: '',
+                        kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                         kode_akun: '1-1102',
                         debet_kredit: 'K',
                         jumlah: 0,

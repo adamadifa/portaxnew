@@ -168,6 +168,7 @@ class PenjualanController extends Controller
         $salesmen = $this->service->getActiveSalesman();
         $jenisVouchers = $this->service->getActiveVouchers();
         $historiBayar = $this->service->getHistoriBayarByFaktur($penjualan->no_faktur);
+        $returs = $this->service->getReturByFaktur($penjualan->no_faktur);
         $giros = $this->service->getGiroByFaktur($penjualan->no_faktur);
         $giroDitolak = $giros->where('status', '2')->values();
         $transfers = $this->service->getTransferByFaktur($penjualan->no_faktur);
@@ -177,6 +178,7 @@ class PenjualanController extends Controller
             'salesmen',
             'jenisVouchers',
             'historiBayar',
+            'returs',
             'giros',
             'giroDitolak',
             'transfers'

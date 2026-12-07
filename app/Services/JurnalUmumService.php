@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Cabang;
 use App\Models\Coa;
+use App\Models\CoaPortax;
 use App\Models\JurnalUmum;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
@@ -18,7 +19,7 @@ class JurnalUmumService
     {
         $query = JurnalUmum::query()
             ->leftJoin('coa as coa_portal', 'accounting_jurnalumum.kode_akun', '=', 'coa_portal.kode_akun')
-            ->leftJoin('coa as coa_portax', function ($join) {
+            ->leftJoin('coa_portax as coa_portax', function ($join) {
                 $join->on('coa_portal.kode_akun_portax', '=', 'coa_portax.kode_akun')
                     ->orOn('accounting_jurnalumum.kode_akun_portax', '=', 'coa_portax.kode_akun')
                     ->orOn('accounting_jurnalumum.kode_akun', '=', 'coa_portax.kode_akun');
@@ -106,11 +107,11 @@ class JurnalUmumService
     }
 
     /**
-     * @return Collection<int, Coa>
+     * @return Collection<int, CoaPortax>
      */
     public function getCoas(): Collection
     {
-        return Coa::query()
+        return CoaPortax::query()
             ->whereNotIn('kode_akun', ['1', '2'])
             ->orderBy('kode_akun')
             ->get();

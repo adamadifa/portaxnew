@@ -141,7 +141,8 @@
                         </template>
                     </div>
 
-                    <div>
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                         <label for="sa_cabang" class="block text-xs font-bold text-slate-700 mb-1">
                             Cabang
                         </label>
@@ -157,6 +158,9 @@
                             @endforeach
                         </select>
                     </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
                 </div>
             </div>
 

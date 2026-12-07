@@ -142,12 +142,10 @@
                                 <h4 class="text-xs font-bold text-slate-700">Filter Parameter Laporan</h4>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
+                            <div class="space-y-1.5">
                                 <!-- Cabang -->
-                                <div class="sm:col-span-2">
-                                    <label for="kode_cabang_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                        Cabang <span class="text-rose-500">*</span>
-                                    </label>
+                                @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+                                <div>
                                     <div class="relative">
                                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
                                              :class="hasErr('{{ $rep['id'] }}', 'kode_cabang') ? 'text-rose-500' : 'text-slate-400'">
@@ -175,13 +173,13 @@
                                         </p>
                                     </template>
                                 </div>
+                                @else
+                                    <input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+                                @endif
 
                                 @if ($rep['needsProduk'])
                                     <!-- Produk -->
-                                    <div class="sm:col-span-2">
-                                        <label for="kode_produk_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                            Produk <span class="text-rose-500">*</span>
-                                        </label>
+                                    <div>
                                         <div class="relative">
                                             <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
                                                  :class="hasErr('{{ $rep['id'] }}', 'kode_produk') ? 'text-rose-500' : 'text-slate-400'">
@@ -213,10 +211,7 @@
 
                                 @if ($rep['needsSalesman'])
                                     <!-- Salesman -->
-                                    <div class="sm:col-span-2">
-                                        <label for="kode_salesman_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                            Salesman
-                                        </label>
+                                    <div>
                                         <div class="relative">
                                             <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                                                 <i data-lucide="user-check" class="w-4 h-4"></i>
@@ -237,68 +232,9 @@
                                     </div>
                                 @endif
 
-                                <!-- Dari Tanggal -->
-                                <div>
-                                    <label for="dari_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                        Dari Tanggal <span class="text-rose-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
-                                             :class="hasErr('{{ $rep['id'] }}', 'dari') ? 'text-rose-500' : 'text-slate-400'">
-                                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        </div>
-                                        <input type="text"
-                                               id="dari_{{ $rep['id'] }}"
-                                               name="dari"
-                                               x-model="forms['{{ $rep['id'] }}'].dari"
-                                               @change="clearErr('{{ $rep['id'] }}', 'dari')"
-                                               placeholder="Pilih Tanggal"
-                                               readonly
-                                               :class="hasErr('{{ $rep['id'] }}', 'dari') ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 transition cursor-pointer">
-                                    </div>
-                                    <template x-if="hasErr('{{ $rep['id'] }}', 'dari')">
-                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
-                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                            <span x-text="getErr('{{ $rep['id'] }}', 'dari')"></span>
-                                        </p>
-                                    </template>
-                                </div>
-
-                                <!-- Sampai Tanggal -->
-                                <div>
-                                    <label for="sampai_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                        Sampai Tanggal <span class="text-rose-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
-                                             :class="hasErr('{{ $rep['id'] }}', 'sampai') ? 'text-rose-500' : 'text-slate-400'">
-                                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        </div>
-                                        <input type="text"
-                                               id="sampai_{{ $rep['id'] }}"
-                                               name="sampai"
-                                               x-model="forms['{{ $rep['id'] }}'].sampai"
-                                               @change="clearErr('{{ $rep['id'] }}', 'sampai')"
-                                               placeholder="Pilih Tanggal"
-                                               readonly
-                                               :class="hasErr('{{ $rep['id'] }}', 'sampai') ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 transition cursor-pointer">
-                                    </div>
-                                    <template x-if="hasErr('{{ $rep['id'] }}', 'sampai')">
-                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
-                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                            <span x-text="getErr('{{ $rep['id'] }}', 'sampai')"></span>
-                                        </p>
-                                    </template>
-                                </div>
-
                                 @if ($rep['needsJenis'])
                                     <!-- Jenis Rekonsiliasi -->
-                                    <div class="sm:col-span-2">
-                                        <label for="jenis_rekonsiliasi_{{ $rep['id'] }}" class="block text-xs font-bold text-slate-700 mb-1">
-                                            Jenis Rekonsiliasi <span class="text-rose-500">*</span>
-                                        </label>
+                                    <div>
                                         <div class="relative">
                                             <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
                                                  :class="hasErr('{{ $rep['id'] }}', 'jenis_rekonsiliasi') ? 'text-rose-500' : 'text-slate-400'">
@@ -327,6 +263,57 @@
                                         </template>
                                     </div>
                                 @endif
+
+                                <!-- Periode (Bersebelahan) -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                                 :class="hasErr('{{ $rep['id'] }}', 'dari') ? 'text-rose-500' : 'text-slate-400'">
+                                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                            </div>
+                                            <input type="text"
+                                                   id="dari_{{ $rep['id'] }}"
+                                                   name="dari"
+                                                   x-model="forms['{{ $rep['id'] }}'].dari"
+                                                   @change="clearErr('{{ $rep['id'] }}', 'dari')"
+                                                   placeholder="Dari Tanggal"
+                                                   readonly
+                                                   :class="hasErr('{{ $rep['id'] }}', 'dari') ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                                   class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 transition cursor-pointer">
+                                        </div>
+                                        <template x-if="hasErr('{{ $rep['id'] }}', 'dari')">
+                                            <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                                <span x-text="getErr('{{ $rep['id'] }}', 'dari')"></span>
+                                            </p>
+                                        </template>
+                                    </div>
+
+                                    <div>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                                 :class="hasErr('{{ $rep['id'] }}', 'sampai') ? 'text-rose-500' : 'text-slate-400'">
+                                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                            </div>
+                                            <input type="text"
+                                                   id="sampai_{{ $rep['id'] }}"
+                                                   name="sampai"
+                                                   x-model="forms['{{ $rep['id'] }}'].sampai"
+                                                   @change="clearErr('{{ $rep['id'] }}', 'sampai')"
+                                                   placeholder="Sampai Tanggal"
+                                                   readonly
+                                                   :class="hasErr('{{ $rep['id'] }}', 'sampai') ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                                   class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 transition cursor-pointer">
+                                        </div>
+                                        <template x-if="hasErr('{{ $rep['id'] }}', 'sampai')">
+                                            <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                                <span x-text="getErr('{{ $rep['id'] }}', 'sampai')"></span>
+                                            </p>
+                                        </template>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Action Buttons (Right-Aligned) -->
@@ -384,7 +371,7 @@
 
         function laporanGudangCabang() {
             const makeState = () => ({
-                kode_cabang: '',
+                kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                 kode_produk: '',
                 kode_salesman: '',
                 dari: '{{ now()->startOfMonth()->toDateString() }}',

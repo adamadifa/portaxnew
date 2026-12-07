@@ -94,10 +94,9 @@
                             @csrf
                             <input type="hidden" name="export_excel" :value="isExcel ? '1' : '0'">
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-1.5">
                                 <!-- Cabang -->
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">Cabang</label>
+                                @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
                                     <div class="relative">
                                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                                             <i data-lucide="building-2" class="w-4 h-4"></i>
@@ -113,134 +112,197 @@
                                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                                         </div>
                                     </div>
-                                </div>
+                                @else
+                                    <input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+                                @endif
 
-                                @if (in_array($rep['id'], ['penjualan', 'rekappenjualan', 'kasbesar', 'retur', 'tunaikredit', 'kartupiutang']))
-                                    <!-- Salesman -->
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Salesman</label>
-                                        <div class="relative">
-                                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
-                                                <i data-lucide="user-check" class="w-4 h-4"></i>
-                                            </div>
-                                            <select name="kode_salesman"
-                                                    class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                                <option value="">Semua Salesman</option>
-                                                @foreach ($salesmen as $s)
-                                                    <option value="{{ $s->kode_salesman }}">{{ $s->nama_salesman }} ({{ $s->kode_cabang }})</option>
-                                                @endforeach
-                                            </select>
-                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
-                                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                                            </div>
+                                @if ($rep['id'] === 'rekappenjualan')
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="layers" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="jenis_laporan"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="1">Rekap Penjualan</option>
+                                            <option value="2">Rekap Retur</option>
+                                            <option value="3">Rekap Penjualan Qty</option>
+                                            <option value="4">Rekap Penjualan Produk</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                                         </div>
                                     </div>
                                 @endif
 
-                                @if (in_array($rep['id'], ['penjualan', 'kartupiutang']))
-                                    <!-- Pelanggan -->
-                                    <div class="{{ $rep['id'] === 'kartupiutang' ? 'sm:col-span-2' : '' }}">
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Pelanggan</label>
-                                        <div class="relative">
-                                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
-                                                <i data-lucide="user" class="w-4 h-4"></i>
-                                            </div>
-                                            <select name="kode_pelanggan"
-                                                    class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                                <option value="">Semua Pelanggan</option>
-                                                @foreach ($pelanggans as $pl)
-                                                    <option value="{{ $pl->kode_pelanggan }}">{{ $pl->kode_pelanggan }} - {{ $pl->nama_pelanggan }}</option>
-                                                @endforeach
-                                            </select>
-                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
-                                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                                            </div>
+                                @if (in_array($rep['id'], ['penjualan', 'rekappenjualan', 'kasbesar', 'retur', 'tunaikredit', 'kartupiutang']))
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="kode_salesman"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Salesman</option>
+                                            @foreach ($salesmen as $s)
+                                                <option value="{{ $s->kode_salesman }}">{{ $s->nama_salesman }} ({{ $s->kode_cabang }})</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if (in_array($rep['id'], ['penjualan', 'kasbesar', 'kartupiutang']))
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="user" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="kode_pelanggan"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Pelanggan</option>
+                                            @foreach ($pelanggans as $pl)
+                                                <option value="{{ $pl->kode_pelanggan }}">{{ $pl->kode_pelanggan }} - {{ $pl->nama_pelanggan }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                                         </div>
                                     </div>
                                 @endif
 
                                 @if ($rep['id'] === 'penjualan')
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Transaksi</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                        </div>
                                         <select name="jenis_transaksi"
-                                                class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                            <option value="">Semua Jenis</option>
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Jenis Transaksi</option>
                                             <option value="T">Tunai (T)</option>
                                             <option value="K">Kredit (K)</option>
                                         </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="formatlaporan"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="1">Format Standar</option>
+                                            <option value="2">Format Satu Baris</option>
+                                            <option value="3">Transaksi PO</option>
+                                            <option value="5">Perhitungan Komisi</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="status_penjualan"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Status Penjualan</option>
+                                            <option value="2" selected>Tanpa Status Batal</option>
+                                            <option value="1">Batal</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if ($rep['id'] === 'kasbesar')
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="wallet" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="jenis_bayar"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Jenis Pembayaran</option>
+                                            <option value="TN">TUNAI</option>
+                                            <option value="TP">TITIPAN</option>
+                                            <option value="TR">TRANSFER</option>
+                                            <option value="GR">GIRO</option>
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
                                     </div>
                                 @endif
 
                                 @if ($rep['id'] === 'retur')
-                                    <div class="sm:col-span-2">
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Retur</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                        </div>
                                         <select name="jenis_retur"
-                                                class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                            <option value="">Semua Jenis</option>
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Jenis Retur</option>
                                             <option value="GB">Ganti Barang (GB)</option>
                                             <option value="PF">Potong Faktur (PF)</option>
                                         </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
                                     </div>
                                 @endif
 
                                 @if (in_array($rep['id'], ['pembelian', 'kartuhutang']))
-                                    <div>
-                                        <label class="block text-xs font-bold text-slate-700 mb-1">Supplier</label>
-                                        <div class="relative">
-                                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
-                                                <i data-lucide="factory" class="w-4 h-4"></i>
-                                            </div>
-                                            <select name="kode_supplier"
-                                                    class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                                <option value="">Semua Supplier</option>
-                                                @foreach ($suppliers as $sup)
-                                                    <option value="{{ $sup->kode_supplier }}">{{ $sup->kode_supplier }} - {{ $sup->nama_supplier }}</option>
-                                                @endforeach
-                                            </select>
-                                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
-                                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                                            </div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="factory" class="w-4 h-4"></i>
+                                        </div>
+                                        <select name="kode_supplier"
+                                                class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                            <option value="">Semua Supplier</option>
+                                            @foreach ($suppliers as $sup)
+                                                <option value="{{ $sup->kode_supplier }}">{{ $sup->kode_supplier }} - {{ $sup->nama_supplier }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                                         </div>
                                     </div>
                                 @endif
                             </div>
 
                             <!-- Periode Tanggal (Selalu Sejajar) -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <!-- Dari Tanggal -->
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">
-                                        Dari Tanggal <span class="text-rose-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
-                                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        </div>
-                                        <input type="text"
-                                               name="dari"
-                                               x-model="dari"
-                                               readonly
-                                               placeholder="YYYY-MM-DD"
-                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                         :class="dateError ? 'text-rose-500' : 'text-slate-400'">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i>
                                     </div>
+                                    <input type="text"
+                                           name="dari"
+                                           x-model="dari"
+                                           @change="dateError = ''"
+                                           readonly
+                                           placeholder="Dari Tanggal"
+                                           :class="dateError ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                           class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 transition">
                                 </div>
 
-                                <!-- Sampai Tanggal -->
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">
-                                        Sampai Tanggal <span class="text-rose-500">*</span>
-                                    </label>
-                                    <div class="relative">
-                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
-                                            <i data-lucide="calendar" class="w-4 h-4"></i>
-                                        </div>
-                                        <input type="text"
-                                               name="sampai"
-                                               x-model="sampai"
-                                               readonly
-                                               placeholder="YYYY-MM-DD"
-                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                         :class="dateError ? 'text-rose-500' : 'text-slate-400'">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i>
                                     </div>
+                                    <input type="text"
+                                           name="sampai"
+                                           x-model="sampai"
+                                           @change="dateError = ''"
+                                           readonly
+                                           placeholder="Sampai Tanggal"
+                                           :class="dateError ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                           class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 transition">
                                 </div>
                             </div>
 

@@ -3,7 +3,11 @@
     $themeColor2 = $general_setting->theme_color_2 ?? '#1d4ed8';
     $bruto = $penjualan->details->sum('subtotal');
     $totalPotongan = (int) $penjualan->potongan + (int) $penjualan->potongan_istimewa + (int) $penjualan->penyesuaian;
-    $netto = max(0, $bruto - $totalPotongan + (int) $penjualan->ppn);
+    $totalDpp = $bruto - $totalPotongan;
+    $totalRetur = (int) $returs->sum('subtotal');
+    $totalReturGb = (int) $returs->where('jenis_retur', 'GB')->sum('subtotal');
+    $returPotongFaktur = $totalRetur - $totalReturGb;
+    $netto = max(0, $totalDpp + (int) $penjualan->ppn - $returPotongFaktur);
     $totalBayar = (int) $penjualan->historiBayar->sum('jumlah');
     $sisaTagihan = max(0, $netto - $totalBayar);
     $jenisBayarMap = [
@@ -257,16 +261,146 @@
                     </tbody>
                     <tfoot class="bg-slate-50 border-t border-slate-200 text-xs">
                         <tr>
-                            <td colspan="9" class="py-2 px-3 text-right font-bold text-slate-600">SUBTOTAL</td>
-                            <td class="py-2 px-3 text-right font-mono-num font-bold text-slate-900">{{ number_format($bruto, 0, ',', '.') }}</td>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-slate-600">SUBTOTAL</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-slate-900">{{ number_format($bruto, 0, ',', '.') }}</td>
                         </tr>
                         <tr>
-                            <td colspan="9" class="py-2 px-3 text-right font-bold text-rose-600">TOTAL POTONGAN &amp; PENYESUAIAN</td>
-                            <td class="py-2 px-3 text-right font-mono-num font-bold text-rose-600">- {{ number_format($totalPotongan, 0, ',', '.') }}</td>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-rose-600">POTONGAN</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-rose-600">- {{ number_format((int) $penjualan->potongan, 0, ',', '.') }}</td>
                         </tr>
                         <tr>
-                            <td colspan="9" class="py-2.5 px-3 text-right font-black text-slate-800">GRAND TOTAL</td>
-                            <td class="py-2.5 px-3 text-right font-mono-num font-black text-slate-900">Rp {{ number_format($netto, 0, ',', '.') }}</td>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-rose-600">POTONGAN ISTIMEWA</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-rose-600">- {{ number_format((int) $penjualan->potongan_istimewa, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-rose-600">PENYESUAIAN</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-rose-600">- {{ number_format((int) $penjualan->penyesuaian, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr class="border-t border-slate-200/80">
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-slate-700">TOTAL</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-slate-900">{{ number_format($totalDpp, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-slate-600">PPN</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-slate-800">{{ number_format((int) $penjualan->ppn, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-amber-600">RETUR</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-amber-600">- {{ number_format($returPotongFaktur, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr class="border-t border-slate-200">
+                            <td colspan="9" class="py-2 px-3 text-right font-black text-slate-800">GRAND TOTAL</td>
+                            <td class="py-2 px-3 text-right font-mono-num font-black text-slate-900">Rp {{ number_format($netto, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-emerald-700">JUMLAH BAYAR</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-emerald-700">Rp {{ number_format($totalBayar, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="9" class="py-1.5 px-3 text-right font-bold text-slate-700">SISA BAYAR</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold {{ $sisaTagihan > 0 ? 'text-rose-600' : 'text-emerald-600' }}">Rp {{ number_format($netto - $totalBayar, 0, ',', '.') }}</td>
+                        </tr>
+                        @php
+                            if ($penjualan->status_batal === '1') {
+                                $statusBg = 'bg-rose-600 text-white';
+                                $statusKet = 'FAKTUR BATAL';
+                            } elseif ($totalBayar == $netto) {
+                                $statusBg = 'bg-emerald-600 text-white';
+                                $statusKet = 'LUNAS';
+                            } elseif ($totalBayar > $netto) {
+                                $statusBg = 'bg-sky-600 text-white';
+                                $statusKet = 'LEBIH BAYAR';
+                            } else {
+                                $statusBg = 'bg-rose-600 text-white';
+                                $statusKet = 'BELUM LUNAS';
+                            }
+                        @endphp
+                        <tr>
+                            <td colspan="10" class="py-2 px-3 text-center font-black tracking-wider text-xs {{ $statusBg }}">
+                                {{ $statusKet }}
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4B. DATA RETUR -->
+        <div class="rounded-xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse whitespace-nowrap">
+                    <thead>
+                        <tr class="text-white" style="background-color: {{ $themeColor1 }};">
+                            <th colspan="11" class="px-3.5 py-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-white/80"></i>
+                                        <span class="text-xs font-bold">Data Retur</span>
+                                    </div>
+                                    <span class="text-[11px] font-semibold text-white/80 font-mono-num">{{ $returs->count() }} Item</span>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr class="text-[11px] font-bold uppercase tracking-wider text-white/95" style="background-color: {{ $themeColor2 }};">
+                            <th class="py-2 px-3">Tanggal</th>
+                            <th class="py-2 px-3">Kode</th>
+                            <th class="py-2 px-3">Nama Produk</th>
+                            <th class="py-2 px-3 text-center">Jenis</th>
+                            <th class="py-2 px-3 text-center">Dus</th>
+                            <th class="py-2 px-3 text-right">Harga</th>
+                            <th class="py-2 px-3 text-center">Pack</th>
+                            <th class="py-2 px-3 text-right">Harga</th>
+                            <th class="py-2 px-3 text-center">Pcs</th>
+                            <th class="py-2 px-3 text-right">Harga</th>
+                            <th class="py-2 px-3 text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        @forelse ($returs as $r)
+                            @php
+                                $rIsiDus = max(1, (int) ($r->isi_pcs_dus ?? 1));
+                                $rIsiPack = (int) ($r->isi_pcs_pack ?? 0);
+                                $rSisa = (int) $r->jumlah;
+                                $rDus = intdiv($rSisa, $rIsiDus);
+                                $rSisa = $rSisa % $rIsiDus;
+                                $rPack = $rIsiPack > 0 ? intdiv($rSisa, $rIsiPack) : 0;
+                                $rPcs = $rIsiPack > 0 ? ($rSisa % $rIsiPack) : $rSisa;
+                            @endphp
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="py-1.5 px-3 font-mono-num text-slate-600">{{ date('d-m-y', strtotime($r->tanggal)) }}</td>
+                                <td class="py-1.5 px-3 font-mono-num font-bold text-slate-700">{{ $r->kode_produk }}</td>
+                                <td class="py-1.5 px-3 font-bold text-slate-800">{{ $r->nama_produk }}</td>
+                                <td class="py-1.5 px-3 text-center">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold {{ $r->jenis_retur === 'GB' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700' }}">
+                                        {{ $r->jenis_retur }}
+                                    </span>
+                                </td>
+                                <td class="py-1.5 px-3 text-center font-mono-num font-bold text-slate-700">{{ $rDus }}</td>
+                                <td class="py-1.5 px-3 text-right font-mono-num text-slate-600">{{ number_format((int) $r->harga_dus, 0, ',', '.') }}</td>
+                                <td class="py-1.5 px-3 text-center font-mono-num font-bold text-slate-700">{{ $rPack }}</td>
+                                <td class="py-1.5 px-3 text-right font-mono-num text-slate-600">{{ number_format((int) $r->harga_pack, 0, ',', '.') }}</td>
+                                <td class="py-1.5 px-3 text-center font-mono-num font-bold text-slate-700">{{ $rPcs }}</td>
+                                <td class="py-1.5 px-3 text-right font-mono-num text-slate-600">{{ number_format((int) $r->harga_pcs, 0, ',', '.') }}</td>
+                                <td class="py-1.5 px-3 text-right font-mono-num font-bold text-slate-900">{{ number_format((int) $r->subtotal, 0, ',', '.') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="11" class="py-6 text-center text-slate-400 text-xs">Tidak ada data retur.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                    <tfoot class="bg-slate-50 border-t border-slate-200 text-xs">
+                        <tr>
+                            <td colspan="10" class="py-1.5 px-3 text-right font-bold text-slate-600">TOTAL</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-slate-900">{{ number_format($totalRetur, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="10" class="py-1.5 px-3 text-right font-bold text-amber-600">GANTI BARANG</td>
+                            <td class="py-1.5 px-3 text-right font-mono-num font-bold text-amber-600">{{ number_format($totalReturGb, 0, ',', '.') }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="10" class="py-2 px-3 text-right font-black text-rose-600">POTONG FAKTUR</td>
+                            <td class="py-2 px-3 text-right font-mono-num font-black text-rose-600">{{ number_format($returPotongFaktur, 0, ',', '.') }}</td>
                         </tr>
                     </tfoot>
                 </table>

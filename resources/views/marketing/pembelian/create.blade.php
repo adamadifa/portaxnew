@@ -231,7 +231,8 @@
                 <div class="lg:col-span-3 space-y-3.5">
 
                     <!-- Header Info (No-Label) -->
-                    <div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-4 space-y-2.5">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-4 space-y-2.5">
                         <div class="flex items-center gap-1.5 pb-2 border-b border-slate-100">
                             <i data-lucide="file-text" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
                             <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Informasi Pembelian</h2>
@@ -316,6 +317,9 @@
                             </div>
                         </div>
                     </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                     <!-- Payment Form -->
                     <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-4 space-y-2.5">

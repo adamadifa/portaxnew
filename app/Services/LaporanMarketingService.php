@@ -25,8 +25,13 @@ class LaporanMarketingService
      */
     public function getActiveSalesman(): Collection
     {
-        return Salesman::where('status_aktif_salesman', '1')
-            ->orderBy('kode_cabang')
+        $query = Salesman::where('status_aktif_salesman', '1');
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('kode_cabang')
             ->orderBy('nama_salesman')
             ->get();
     }
@@ -36,8 +41,13 @@ class LaporanMarketingService
      */
     public function getSamplePelanggan(): Collection
     {
-        return Pelanggan::where('status_aktif_pelanggan', '1')
-            ->orderBy('nama_pelanggan')
+        $query = Pelanggan::where('status_aktif_pelanggan', '1');
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('nama_pelanggan')
             ->limit(200)
             ->get();
     }
@@ -61,7 +71,7 @@ class LaporanMarketingService
     /**
      * @return \Illuminate\Support\Collection<int, object>
      */
-    public function getPenjualan(string $dari, string $sampai, ?string $kodeCabang = null, ?string $kodeSalesman = null, ?string $kodePelanggan = null, ?string $jenisTransaksi = null): \Illuminate\Support\Collection
+    public function getPenjualan(string $dari, string $sampai, ?string $kodeCabang = null, ?string $kodeSalesman = null, ?string $kodePelanggan = null, ?string $jenisTransaksi = null, ?string $statusPenjualan = null): \Illuminate\Support\Collection
     {
         return DB::table('marketing_penjualan_detail as d')
             ->select(
@@ -101,6 +111,8 @@ class LaporanMarketingService
             ->when($kodeSalesman, fn ($q) => $q->where('p.kode_salesman', $kodeSalesman))
             ->when($kodePelanggan, fn ($q) => $q->where('p.kode_pelanggan', $kodePelanggan))
             ->when($jenisTransaksi, fn ($q) => $q->where('p.jenis_transaksi', $jenisTransaksi))
+            ->when($statusPenjualan === '1', fn ($q) => $q->where('p.status_batal', 1))
+            ->when($statusPenjualan === '2', fn ($q) => $q->where('p.status_batal', 0))
             ->orderBy('p.tanggal')
             ->orderBy('p.no_faktur')
             ->get();

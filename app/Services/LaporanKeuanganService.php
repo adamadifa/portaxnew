@@ -23,7 +23,13 @@ class LaporanKeuanganService
      */
     public function getAllBank(): Collection
     {
-        return Bank::orderBy('kode_cabang')->orderBy('nama_bank')->get();
+        $query = Bank::query();
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('kode_cabang')->orderBy('nama_bank')->get();
     }
 
     /**
@@ -37,7 +43,7 @@ class LaporanKeuanganService
     /**
      * @return \Illuminate\Support\Collection<int, object>
      */
-    public function getKasKecil(string $dari, string $sampai, ?string $kodeCabang = null, ?string $kodeAkun = null): \Illuminate\Support\Collection
+    public function getKasKecil(string $dari, string $sampai, ?string $kodeCabang = null, ?string $kodeAkun = null, ?string $kodeAkunDari = null, ?string $kodeAkunSampai = null): \Illuminate\Support\Collection
     {
         return DB::table('keuangan_kaskecil as kk')
             ->leftJoin('coa as c', 'kk.kode_akun', '=', 'c.kode_akun')
@@ -45,6 +51,8 @@ class LaporanKeuanganService
             ->whereBetween('kk.tanggal', [$dari, $sampai])
             ->when($kodeCabang, fn ($q) => $q->where('kk.kode_cabang', $kodeCabang))
             ->when($kodeAkun, fn ($q) => $q->where('kk.kode_akun', $kodeAkun))
+            ->when($kodeAkunDari, fn ($q) => $q->where('kk.kode_akun', '>=', $kodeAkunDari))
+            ->when($kodeAkunSampai, fn ($q) => $q->where('kk.kode_akun', '<=', $kodeAkunSampai))
             ->orderBy('kk.tanggal')
             ->orderBy('kk.id')
             ->get();
@@ -53,7 +61,7 @@ class LaporanKeuanganService
     /**
      * @return \Illuminate\Support\Collection<int, object>
      */
-    public function getLedger(string $dari, string $sampai, ?string $kodeBank = null, ?string $kodeAkun = null): \Illuminate\Support\Collection
+    public function getLedger(string $dari, string $sampai, ?string $kodeBank = null, ?string $kodeAkun = null, ?string $kodeAkunDari = null, ?string $kodeAkunSampai = null): \Illuminate\Support\Collection
     {
         return DB::table('keuangan_ledger as l')
             ->leftJoin('bank as b', 'l.kode_bank', '=', 'b.kode_bank')
@@ -62,6 +70,8 @@ class LaporanKeuanganService
             ->whereBetween('l.tanggal', [$dari, $sampai])
             ->when($kodeBank, fn ($q) => $q->where('l.kode_bank', $kodeBank))
             ->when($kodeAkun, fn ($q) => $q->where('l.kode_akun', $kodeAkun))
+            ->when($kodeAkunDari, fn ($q) => $q->where('l.kode_akun', '>=', $kodeAkunDari))
+            ->when($kodeAkunSampai, fn ($q) => $q->where('l.kode_akun', '<=', $kodeAkunSampai))
             ->orderBy('l.tanggal')
             ->orderBy('l.no_bukti')
             ->get();

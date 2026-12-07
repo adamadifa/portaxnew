@@ -31,16 +31,20 @@ class LaporanMarketingController extends Controller
         $data = $this->validatedRange($request);
         $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
+        $formatlaporan = $request->input('formatlaporan', '1');
+        $statusPenjualan = $request->input('status_penjualan', '2');
+
         $penjualan = $this->service->getPenjualan(
             $data['dari'],
             $data['sampai'],
             $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman'),
             $request->input('kode_pelanggan'),
-            $request->input('jenis_transaksi')
+            $request->input('jenis_transaksi'),
+            $statusPenjualan
         );
 
-        return $this->renderReport('marketing.laporan.penjualan_cetak', 'laporan_penjualan', $request, compact('penjualan', 'cabang', 'salesman') + $data);
+        return $this->renderReport('marketing.laporan.penjualan_cetak', 'laporan_penjualan', $request, compact('penjualan', 'cabang', 'salesman', 'formatlaporan', 'statusPenjualan') + $data);
     }
 
     public function cetakRekapPenjualan(Request $request): View|Response

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CabangController;
 use App\Http\Controllers\CoaController;
+use App\Http\Controllers\CoaPortaxController;
 use App\Http\Controllers\GantiBarangCabangController;
 use App\Http\Controllers\HargaController;
 use App\Http\Controllers\HargaSupplierController;
@@ -32,7 +33,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::get('/dashboard', function () {
@@ -125,6 +126,7 @@ Route::middleware('auth')->group(function () {
 
     // Accounting
     Route::resource('coa', CoaController::class)->except(['create', 'edit', 'show'])->middleware('can:coa.index');
+    Route::resource('coaportax', CoaPortaxController::class)->except(['create', 'edit', 'show'])->parameters(['coaportax' => 'coaPortax'])->middleware('can:coa_portax.index');
     Route::resource('saldoawalbukubesar', SaldoAwalBukuBesarController::class)->middleware('can:saldoawalbukubesar.index');
     Route::post('/jurnalumum/synccoaportax', [JurnalUmumController::class, 'syncCoaPortax'])->name('jurnalumum.synccoaportax')->middleware('can:jurnalumum.index');
     Route::resource('jurnalumum', JurnalUmumController::class)->except(['create', 'show', 'edit'])->middleware('can:jurnalumum.index');

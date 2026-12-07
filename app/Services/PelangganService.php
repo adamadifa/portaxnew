@@ -76,8 +76,13 @@ class PelangganService
      */
     public function getAllSalesman(): Collection
     {
-        return Salesman::where('status_aktif_salesman', '1')
-            ->orderBy('kode_cabang')
+        $query = Salesman::where('status_aktif_salesman', '1');
+        $userBranch = auth()->user()->kode_cabang ?? 'PST';
+        if ($userBranch !== 'PST' && $userBranch !== '') {
+            $query->where('kode_cabang', $userBranch);
+        }
+
+        return $query->orderBy('kode_cabang')
             ->orderBy('nama_salesman')
             ->get();
     }

@@ -109,100 +109,149 @@
                         @csrf
                         <input type="hidden" name="export_excel" :value="isExcel ? '1' : '0'">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="space-y-1.5">
                             <div>
-                                <label for="bb_format" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Format Laporan <span class="text-rose-500">*</span>
-                                </label>
-                                <select id="bb_format"
-                                        name="formatlaporan"
-                                        x-model="bb.formatlaporan"
-                                        :class="errors.formatlaporan ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                        class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
-                                    <option value="">Pilih Format Laporan</option>
-                                    <option value="1">Buku Besar</option>
-                                    <option value="2">Neraca</option>
-                                    <option value="3">Laba Rugi</option>
-                                </select>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                         :class="errors.formatlaporan ? 'text-rose-500' : 'text-slate-400'">
+                                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                                    </div>
+                                    <select id="bb_format"
+                                            name="formatlaporan"
+                                            x-model="bb.formatlaporan"
+                                            @change="delete errors.formatlaporan"
+                                            :class="errors.formatlaporan ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                            class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                        <option value="">Pilih Format Laporan</option>
+                                        <option value="1">Buku Besar</option>
+                                        <option value="2">Neraca</option>
+                                        <option value="3">Laba Rugi</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                </div>
                                 <template x-if="errors.formatlaporan">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.formatlaporan"></p>
+                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                        <span x-text="errors.formatlaporan"></span>
+                                    </p>
                                 </template>
                             </div>
 
                             @if($isPusat)
                                 <div>
-                                    <label for="bb_cabang" class="block text-xs font-bold text-slate-700 mb-1">Cabang</label>
-                                    <select id="bb_cabang"
-                                            name="kode_cabang"
-                                            class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                        <option value="">Semua Cabang</option>
-                                        @foreach($cabangs as $c)
-                                            <option value="{{ $c->kode_cabang }}">{{ $c->kode_cabang }} - {{ $c->nama_cabang }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="building-2" class="w-4 h-4"></i>
+                                        </div>
+                                        <select id="bb_cabang"
+                                                name="kode_cabang"
+                                                class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                                            <option value="">Semua Cabang</option>
+                                            @foreach($cabangs as $c)
+                                                <option value="{{ $c->kode_cabang }}">{{ $c->kode_cabang }} - {{ $c->nama_cabang }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
                                 </div>
+                            @else
+                                <input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
                             @endif
 
                             <template x-if="bb.formatlaporan === '1'">
                                 <div>
-                                    <label for="bb_akun_dari" class="block text-xs font-bold text-slate-700 mb-1">Dari Akun COA</label>
-                                    <select id="bb_akun_dari"
-                                            name="kode_akun_dari"
-                                            class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                        <option value="">Semua Akun</option>
-                                        @foreach($coas as $coa)
-                                            <option value="{{ $coa->kode_akun }}">{{ $coa->kode_akun }} - {{ $coa->nama_akun }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="git-branch" class="w-4 h-4"></i>
+                                        </div>
+                                        <select id="bb_akun_dari"
+                                                name="kode_akun_dari"
+                                                class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                                            <option value="">Dari Akun COA (Semua)</option>
+                                            @foreach($coas as $coa)
+                                                <option value="{{ $coa->kode_akun }}">{{ $coa->kode_akun }} - {{ $coa->nama_akun }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </template>
 
                             <template x-if="bb.formatlaporan === '1'">
                                 <div>
-                                    <label for="bb_akun_sampai" class="block text-xs font-bold text-slate-700 mb-1">Sampai Akun COA</label>
-                                    <select id="bb_akun_sampai"
-                                            name="kode_akun_sampai"
-                                            class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                        <option value="">Semua Akun</option>
-                                        @foreach($coas as $coa)
-                                            <option value="{{ $coa->kode_akun }}">{{ $coa->kode_akun }} - {{ $coa->nama_akun }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="git-branch" class="w-4 h-4"></i>
+                                        </div>
+                                        <select id="bb_akun_sampai"
+                                                name="kode_akun_sampai"
+                                                class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                                            <option value="">Sampai Akun COA (Semua)</option>
+                                            @foreach($coas as $coa)
+                                                <option value="{{ $coa->kode_akun }}">{{ $coa->kode_akun }} - {{ $coa->nama_akun }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </template>
 
-                            <div>
-                                <label for="bb_dari" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Dari Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="bb_dari"
-                                       name="dari"
-                                       x-model="bb.dari"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.bb_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
-                                <template x-if="errors.bb_dari">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.bb_dari"></p>
-                                </template>
-                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                             :class="errors.bb_dari ? 'text-rose-500' : 'text-slate-400'">
+                                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                                        </div>
+                                        <input type="text"
+                                               id="bb_dari"
+                                               name="dari"
+                                               x-model="bb.dari"
+                                               @change="delete errors.bb_dari"
+                                               readonly
+                                               placeholder="Dari Tanggal"
+                                               :class="errors.bb_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                    </div>
+                                    <template x-if="errors.bb_dari">
+                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                            <span x-text="errors.bb_dari"></span>
+                                        </p>
+                                    </template>
+                                </div>
 
-                            <div>
-                                <label for="bb_sampai" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Sampai Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="bb_sampai"
-                                       name="sampai"
-                                       x-model="bb.sampai"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.bb_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
-                                <template x-if="errors.bb_sampai">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.bb_sampai"></p>
-                                </template>
+                                <div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                             :class="errors.bb_sampai ? 'text-rose-500' : 'text-slate-400'">
+                                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                                        </div>
+                                        <input type="text"
+                                               id="bb_sampai"
+                                               name="sampai"
+                                               x-model="bb.sampai"
+                                               @change="delete errors.bb_sampai"
+                                               readonly
+                                               placeholder="Sampai Tanggal"
+                                               :class="errors.bb_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                    </div>
+                                    <template x-if="errors.bb_sampai">
+                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                            <span x-text="errors.bb_sampai"></span>
+                                        </p>
+                                    </template>
+                                </div>
                             </div>
                         </div>
 
@@ -235,38 +284,52 @@
                         @csrf
                         <input type="hidden" name="export_excel" :value="isExcel ? '1' : '0'">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                                <label for="ju_dari" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Dari Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="ju_dari"
-                                       name="dari"
-                                       x-model="ju.dari"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.ju_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                         :class="errors.ju_dari ? 'text-rose-500' : 'text-slate-400'">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    </div>
+                                    <input type="text"
+                                           id="ju_dari"
+                                           name="dari"
+                                           x-model="ju.dari"
+                                           @change="delete errors.ju_dari"
+                                           readonly
+                                           placeholder="Dari Tanggal"
+                                           :class="errors.ju_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                           class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                </div>
                                 <template x-if="errors.ju_dari">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.ju_dari"></p>
+                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                        <span x-text="errors.ju_dari"></span>
+                                    </p>
                                 </template>
                             </div>
 
                             <div>
-                                <label for="ju_sampai" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Sampai Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="ju_sampai"
-                                       name="sampai"
-                                       x-model="ju.sampai"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.ju_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                         :class="errors.ju_sampai ? 'text-rose-500' : 'text-slate-400'">
+                                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                                    </div>
+                                    <input type="text"
+                                           id="ju_sampai"
+                                           name="sampai"
+                                           x-model="ju.sampai"
+                                           @change="delete errors.ju_sampai"
+                                           readonly
+                                           placeholder="Sampai Tanggal"
+                                           :class="errors.ju_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                           class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                </div>
                                 <template x-if="errors.ju_sampai">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.ju_sampai"></p>
+                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                        <span x-text="errors.ju_sampai"></span>
+                                    </p>
                                 </template>
                             </div>
                         </div>
@@ -300,66 +363,96 @@
                         @csrf
                         <input type="hidden" name="export_excel" :value="isExcel ? '1' : '0'">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label for="biaya_dari" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Dari Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="biaya_dari"
-                                       name="dari"
-                                       x-model="biaya.dari"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.biaya_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
-                                <template x-if="errors.biaya_dari">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.biaya_dari"></p>
-                                </template>
-                            </div>
-
-                            <div>
-                                <label for="biaya_sampai" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Sampai Tanggal <span class="text-rose-500">*</span>
-                                </label>
-                                <input type="text"
-                                       id="biaya_sampai"
-                                       name="sampai"
-                                       x-model="biaya.sampai"
-                                       readonly
-                                       placeholder="YYYY-MM-DD"
-                                       :class="errors.biaya_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                       class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2">
-                                <template x-if="errors.biaya_sampai">
-                                    <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1" x-text="errors.biaya_sampai"></p>
-                                </template>
-                            </div>
-
-                            <div>
-                                <label for="biaya_format" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Format Laporan <span class="text-rose-500">*</span>
-                                </label>
-                                <select id="biaya_format"
-                                        name="formatlaporan"
-                                        class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                    <option value="1">Detail</option>
-                                    <option value="2">Rekap</option>
-                                </select>
-                            </div>
-
+                        <div class="space-y-1.5">
                             @if($isPusat)
                                 <div>
-                                    <label for="biaya_cabang" class="block text-xs font-bold text-slate-700 mb-1">Cabang</label>
-                                    <select id="biaya_cabang"
-                                            name="kode_cabang"
-                                            class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
-                                        <option value="">Semua Cabang</option>
-                                        @foreach($cabangs as $c)
-                                            <option value="{{ $c->kode_cabang }}">{{ $c->kode_cabang }} - {{ $c->nama_cabang }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                            <i data-lucide="building-2" class="w-4 h-4"></i>
+                                        </div>
+                                        <select id="biaya_cabang"
+                                                name="kode_cabang"
+                                                class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                                            <option value="">Semua Cabang</option>
+                                            @foreach($cabangs as $c)
+                                                <option value="{{ $c->kode_cabang }}">{{ $c->kode_cabang }} - {{ $c->nama_cabang }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
                                 </div>
+                            @else
+                                <input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
                             @endif
+
+                            <div>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                                    </div>
+                                    <select id="biaya_format"
+                                            name="formatlaporan"
+                                            class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                                        <option value="1">Format: Detail</option>
+                                        <option value="2">Format: Rekap</option>
+                                    </select>
+                                    <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                             :class="errors.biaya_dari ? 'text-rose-500' : 'text-slate-400'">
+                                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                                        </div>
+                                        <input type="text"
+                                               id="biaya_dari"
+                                               name="dari"
+                                               x-model="biaya.dari"
+                                               @change="delete errors.biaya_dari"
+                                               readonly
+                                               placeholder="Dari Tanggal"
+                                               :class="errors.biaya_dari ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                    </div>
+                                    <template x-if="errors.biaya_dari">
+                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                            <span x-text="errors.biaya_dari"></span>
+                                        </p>
+                                    </template>
+                                </div>
+
+                                <div>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
+                                             :class="errors.biaya_sampai ? 'text-rose-500' : 'text-slate-400'">
+                                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                                        </div>
+                                        <input type="text"
+                                               id="biaya_sampai"
+                                               name="sampai"
+                                               x-model="biaya.sampai"
+                                               @change="delete errors.biaya_sampai"
+                                               readonly
+                                               placeholder="Sampai Tanggal"
+                                               :class="errors.biaya_sampai ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                               class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border bg-white text-slate-800 placeholder:text-slate-400 cursor-pointer focus:outline-hidden focus:ring-2 transition">
+                                    </div>
+                                    <template x-if="errors.biaya_sampai">
+                                        <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
+                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                            <span x-text="errors.biaya_sampai"></span>
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -401,14 +494,18 @@
                 biaya: { dari: firstDay, sampai: today },
 
                 init() {
+                    this.$watch('bb.formatlaporan', () => {
+                        this.$nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
+                    });
                     this.$nextTick(() => {
+                        if (window.lucide) window.lucide.createIcons();
                         if (window.flatpickr) {
-                            flatpickr('#bb_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.bb.dari, onChange: (d, s) => { this.bb.dari = s; } });
-                            flatpickr('#bb_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.bb.sampai, onChange: (d, s) => { this.bb.sampai = s; } });
-                            flatpickr('#ju_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.ju.dari, onChange: (d, s) => { this.ju.dari = s; } });
-                            flatpickr('#ju_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.ju.sampai, onChange: (d, s) => { this.ju.sampai = s; } });
-                            flatpickr('#biaya_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.biaya.dari, onChange: (d, s) => { this.biaya.dari = s; } });
-                            flatpickr('#biaya_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.biaya.sampai, onChange: (d, s) => { this.biaya.sampai = s; } });
+                            flatpickr('#bb_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.bb.dari, onChange: (d, s) => { this.bb.dari = s; delete this.errors.bb_dari; } });
+                            flatpickr('#bb_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.bb.sampai, onChange: (d, s) => { this.bb.sampai = s; delete this.errors.bb_sampai; } });
+                            flatpickr('#ju_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.ju.dari, onChange: (d, s) => { this.ju.dari = s; delete this.errors.ju_dari; } });
+                            flatpickr('#ju_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.ju.sampai, onChange: (d, s) => { this.ju.sampai = s; delete this.errors.ju_sampai; } });
+                            flatpickr('#biaya_dari', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.biaya.dari, onChange: (d, s) => { this.biaya.dari = s; delete this.errors.biaya_dari; } });
+                            flatpickr('#biaya_sampai', { dateFormat: 'Y-m-d', allowInput: false, defaultDate: this.biaya.sampai, onChange: (d, s) => { this.biaya.sampai = s; delete this.errors.biaya_sampai; } });
                         }
                     });
                 },

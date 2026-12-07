@@ -87,17 +87,17 @@
               id="formPenjualanCreate"
               @submit="handleSubmit($event)"
               novalidate
-              class="space-y-3.5">
+              class="space-y-2.5">
             @csrf
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
 
                 <!-- BLOCK 1: Header Info (Top Left - 4 Cols) -->
                 <div class="lg:col-span-4">
-                    <div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-4 h-full space-y-3">
-                        <div class="flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                    <div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-3.5 h-full space-y-1.5">
+                        <div class="flex items-center gap-1.5 pb-2 mb-1 border-b border-slate-100">
                             <i data-lucide="file-text" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
-                            <h2 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Informasi Faktur</h2>
+                            <h2 class="text-xs font-bold text-slate-700">Informasi Faktur</h2>
                         </div>
 
                         <!-- No Faktur -->
@@ -172,27 +172,21 @@
                             </template>
                         </div>
 
-                        <!-- Salesman -->
+                        <!-- Salesman (Otomatis dari Pelanggan) -->
                         <div>
                             <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10"
+                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none z-10 transition-colors"
                                      :class="(touched.kode_salesman && errors.kode_salesman) ? 'text-rose-500' : 'text-slate-400'">
                                     <i data-lucide="user-check" class="w-4 h-4"></i>
                                 </div>
-                                <select name="kode_salesman"
-                                        id="kode_salesman"
-                                        x-model="form.kode_salesman"
-                                        @change="validateField('kode_salesman')"
-                                        :class="(touched.kode_salesman && errors.kode_salesman) ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
-                                        class="w-full h-[36px] pl-9 pr-7 text-xs font-semibold rounded-lg border bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 transition">
-                                    <option value="">-- Pilih Salesman * --</option>
-                                    @foreach ($salesmen as $s)
-                                        <option value="{{ $s->kode_salesman }}">{{ $s->nama_salesman }} ({{ $s->kode_cabang }})</option>
-                                    @endforeach
-                                </select>
-                                <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
-                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
-                                </div>
+                                <input type="text"
+                                       id="nama_salesman_display"
+                                       :value="selectedPelanggan.nama_salesman || ''"
+                                       placeholder="Salesman (otomatis dari pelanggan)"
+                                       readonly
+                                       :class="(touched.kode_salesman && errors.kode_salesman) ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
+                                       class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold rounded-lg border bg-slate-50/70 text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 transition cursor-default">
+                                <input type="hidden" name="kode_salesman" id="kode_salesman" x-model="form.kode_salesman">
                             </div>
                             <template x-if="touched.kode_salesman && errors.kode_salesman">
                                 <p class="field-error-msg text-[11px] font-semibold text-rose-600 mt-1 pl-1 flex items-center gap-1">
@@ -204,18 +198,23 @@
 
                         <!-- Keterangan -->
                         <div>
-                            <textarea name="keterangan"
-                                      id="keterangan"
-                                      rows="2"
-                                      x-model="form.keterangan"
-                                      placeholder="Keterangan transaksi (opsional)"
-                                      class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition resize-none"></textarea>
+                            <div class="relative">
+                                <div class="absolute top-2.5 left-0 pl-2.5 flex items-start pointer-events-none text-slate-400 z-10">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                </div>
+                                <textarea name="keterangan"
+                                          id="keterangan"
+                                          rows="2"
+                                          x-model="form.keterangan"
+                                          placeholder="Keterangan transaksi (opsional)"
+                                          class="w-full pl-9 pr-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition resize-none"></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- BLOCK 2: Grand Total & Status Pelanggan (Top Right - 8 Cols) -->
-                <div class="lg:col-span-8 flex flex-col gap-3.5">
+                <div class="lg:col-span-8 flex flex-col gap-2.5">
                     <!-- Top Half: Grand Total -->
                     <div class="rounded-xl shadow-xs p-5 relative overflow-hidden text-center flex-1 flex flex-col justify-center text-white"
                          style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});">
@@ -277,11 +276,11 @@
             </div>
 
             <!-- BLOCK 3: Workspace Produk & Tabel Item -->
-            <div class="space-y-3.5">
+            <div class="space-y-2.5">
 
                 <!-- Input Produk -->
-                <div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-3.5 space-y-2.5">
-                    <div class="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
+                <div class="bg-white rounded-xl shadow-2xs border border-slate-200/80 p-3 space-y-2">
+                    <div class="flex flex-col lg:flex-row gap-2 items-stretch lg:items-center">
                         <!-- Product Selector -->
                         <div class="flex-1">
                             <div class="relative">
@@ -454,14 +453,14 @@
             </div>
 
             <!-- BLOCK 4: Financial Summary (Bottom - 4 Cols) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
                 <!-- Col 1: Potongan -->
                 <div class="bg-white border border-slate-200/80 rounded-xl shadow-2xs overflow-hidden flex flex-col">
-                    <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
-                        <i data-lucide="percent" class="w-3.5 h-3.5 text-slate-500"></i>
-                        <h3 class="text-xs font-bold uppercase text-slate-600">Potongan</h3>
+                    <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="percent" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
+                        <h3 class="text-xs font-bold text-slate-700">Potongan</h3>
                     </div>
-                    <div class="p-3.5 space-y-2">
+                    <div class="p-3 space-y-1.5">
                         @foreach(['aida' => 'AIDA', 'swan' => 'SWAN', 'stick' => 'STICK', 'sambal' => 'SAMBAL'] as $key => $label)
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[10px] font-bold text-slate-400">{{ $label }}</span>
@@ -480,11 +479,11 @@
 
                 <!-- Col 2: Potongan Istimewa -->
                 <div class="bg-white border border-slate-200/80 rounded-xl shadow-2xs overflow-hidden flex flex-col">
-                    <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
-                        <i data-lucide="tag" class="w-3.5 h-3.5 text-slate-500"></i>
-                        <h3 class="text-xs font-bold uppercase text-slate-600">Potongan Istimewa</h3>
+                    <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="tag" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
+                        <h3 class="text-xs font-bold text-slate-700">Potongan Istimewa</h3>
                     </div>
-                    <div class="p-3.5 space-y-2">
+                    <div class="p-3 space-y-1.5">
                         @foreach(['aida' => 'AIDA', 'swan' => 'SWAN', 'stick' => 'STICK'] as $key => $label)
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[10px] font-bold text-slate-400">{{ $label }}</span>
@@ -503,11 +502,11 @@
 
                 <!-- Col 3: Penyesuaian -->
                 <div class="bg-white border border-slate-200/80 rounded-xl shadow-2xs overflow-hidden flex flex-col">
-                    <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
-                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-500"></i>
-                        <h3 class="text-xs font-bold uppercase text-slate-600">Penyesuaian</h3>
+                    <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
+                        <h3 class="text-xs font-bold text-slate-700">Penyesuaian</h3>
                     </div>
-                    <div class="p-3.5 space-y-2">
+                    <div class="p-3 space-y-1.5">
                         @foreach(['aida' => 'AIDA', 'swan' => 'SWAN', 'stick' => 'STICK'] as $key => $label)
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[10px] font-bold text-slate-400">{{ $label }}</span>
@@ -525,43 +524,60 @@
                 </div>
 
                 <!-- Col 4: Pembayaran & Simpan -->
-                <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-3.5 flex flex-col justify-between space-y-3">
-                    <div class="space-y-2.5">
-                        <div class="flex items-center gap-1.5 pb-2 border-b border-slate-100">
+                <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs p-3 flex flex-col justify-between space-y-2.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-1.5 pb-2 mb-1 border-b border-slate-100">
                             <i data-lucide="wallet" class="w-3.5 h-3.5" style="color: {{ $themeColor1 }};"></i>
-                            <h3 class="text-xs font-bold uppercase text-slate-700">Pembayaran</h3>
+                            <h3 class="text-xs font-bold text-slate-700">Pembayaran</h3>
                         </div>
 
                         <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                            </div>
                             <select name="jenis_transaksi"
                                     id="jenis_transaksi"
                                     x-model="form.jenis_transaksi"
                                     @change="onJenisTransaksiChange()"
-                                    class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                    class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
                                 <option value="T">TUNAI (T)</option>
                                 <option value="K">KREDIT (K)</option>
                             </select>
+                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </div>
                         </div>
 
                         <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                <i data-lucide="banknote" class="w-4 h-4"></i>
+                            </div>
                             <select name="jenis_bayar"
                                     id="jenis_bayar"
                                     x-model="form.jenis_bayar"
-                                    class="w-full h-[36px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                                    class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
                                 <option value="TN">CASH (TN)</option>
                                 <option value="TR">TRANSFER (TR)</option>
                                 <option value="KR">KREDIT (KR)</option>
                             </select>
+                            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                            </div>
                         </div>
 
                         <div x-show="form.jenis_transaksi === 'K'" x-cloak>
-                            <input type="text"
-                                   name="jatuh_tempo"
-                                   id="jatuh_tempo"
-                                   x-model="form.jatuh_tempo"
-                                   placeholder="Jatuh Tempo"
-                                   readonly
-                                   class="flatpickr-date w-full h-[36px] px-3 text-xs font-semibold font-mono-num rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                                </div>
+                                <input type="text"
+                                       name="jatuh_tempo"
+                                       id="jatuh_tempo"
+                                       x-model="form.jatuh_tempo"
+                                       placeholder="Jatuh Tempo"
+                                       readonly
+                                       class="flatpickr-date w-full h-[36px] pl-9 pr-3 text-xs font-semibold font-mono-num rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
+                            </div>
                         </div>
                     </div>
 
@@ -854,10 +870,8 @@
                 selectPelanggan(p) {
                     this.selectedPelanggan = { ...p };
                     this.form.kode_pelanggan = p.kode_pelanggan;
-                    if (p.kode_salesman) {
-                        this.form.kode_salesman = p.kode_salesman;
-                        this.validateField('kode_salesman');
-                    }
+                    this.form.kode_salesman = p.kode_salesman || '';
+                    this.validateField('kode_salesman');
                     this.validateField('kode_pelanggan');
                     this.pelangganModalOpen = false;
                 },

@@ -1,4 +1,4 @@
-<div class="flex items-center justify-between mb-4">
+<div class="flex items-center justify-between mb-3 shrink-0">
     <!-- Logo Icon & Brand Text -->
     <div class="flex items-center gap-2.5 min-w-0" :class="{ 'lg:w-full lg:justify-center': sidebarCollapsed }">
         <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/30 shrink-0 aspect-square">
@@ -31,7 +31,7 @@
 </div>
 
 <!-- Desktop Mini Toggle Button when Collapsed -->
-<div x-show="sidebarCollapsed" class="hidden lg:flex justify-center mb-4">
+<div x-show="sidebarCollapsed" class="hidden lg:flex justify-center mb-3 shrink-0">
     <button @click="sidebarCollapsed = false" 
             title="Expand Sidebar"
             class="text-slate-400 hover:text-blue-600 p-1.5 rounded-lg hover:bg-blue-50 transition-colors">
@@ -41,8 +41,16 @@
     </button>
 </div>
 
-<!-- Main Navigation Groups -->
-<nav class="space-y-2.5">
+<!-- Main Navigation Groups (Scrollable Middle Area) -->
+<nav id="sidebar-nav-scroll"
+     x-init="
+         const savedPos = sessionStorage.getItem('sidebar_scroll_pos');
+         if (savedPos !== null) {
+             $el.scrollTop = parseInt(savedPos, 10);
+         }
+     "
+     @scroll.passive="sessionStorage.setItem('sidebar_scroll_pos', $el.scrollTop)"
+     class="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1">
     <!-- Dashboard -->
     <div>
         <a href="{{ route('dashboard') }}" 
@@ -383,7 +391,7 @@
     @endcanany
 
     <!-- 5. ACCOUNTING -->
-    @canany(['coa.index', 'saldoawalbukubesar.index', 'jurnalumum.index', 'lk.bukubesar', 'akt.jurnalumum'])
+    @canany(['coa.index', 'coa_portax.index', 'saldoawalbukubesar.index', 'jurnalumum.index', 'lk.bukubesar', 'akt.jurnalumum'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Accounting
@@ -403,6 +411,21 @@
                     <path d="M12 9l0 3" />
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">COA</span>
+            </a>
+            @endcan
+            @can('coa_portax.index')
+            <a href="{{ route('coaportax.index') }}" :title="sidebarCollapsed ? 'COA Portax' : ''"
+               class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('coaportax.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
+               :class="{ 'justify-center px-0': sidebarCollapsed }">
+                <svg class="w-5 h-5 shrink-0 {{ request()->routeIs('coaportax.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                    <path d="M3 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" />
+                    <path d="M15 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" />
+                    <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" />
+                    <path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1" />
+                    <path d="M12 9l0 3" />
+                </svg>
+                <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">COA Portax</span>
             </a>
             @endcan
             @can('saldoawalbukubesar.index')

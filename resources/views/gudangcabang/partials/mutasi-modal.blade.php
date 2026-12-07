@@ -85,7 +85,8 @@
                         </div>
 
                         <!-- Cabang -->
-                        <div>
+                        @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div>
                             <label for="kode_cabang_mutasi" class="block text-xs font-bold text-slate-700 mb-1">
                                 Cabang <span class="text-rose-500">*</span>
                             </label>
@@ -116,6 +117,9 @@
                                 </p>
                             </template>
                         </div>
+@else
+<input type="hidden" name="kode_cabang" value="{{ auth()->user()->kode_cabang }}">
+@endif
 
                         @if (!empty($showNoSuratJalan))
                             <div>
@@ -170,9 +174,10 @@
                                 </template>
                             </div>
                         @endif
+                    </div>
 
-                        <!-- Keterangan -->
-                        <div class="{{ (empty($showNoSuratJalan) && empty($showJenisMutasi)) ? 'sm:col-span-2' : '' }}">
+                    <!-- Keterangan -->
+                    <div class="mt-2.5">
                             <label for="keterangan_mutasi" class="block text-xs font-bold text-slate-700 mb-1">
                                 Keterangan
                             </label>
@@ -189,7 +194,6 @@
                                        class="w-full h-[36px] pl-9 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
                             </div>
                         </div>
-                    </div>
                 </div>
 
                 <!-- Seksi 2: Detail Produk -->

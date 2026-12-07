@@ -107,7 +107,8 @@
                     </div>
 
                     <!-- Cabang -->
-                    <div class="lg:col-span-3 relative">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="lg:col-span-3 relative">
                         <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
                             <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                         </div>
@@ -125,6 +126,7 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                         </div>
                     </div>
+@endif
 
                     <!-- Status -->
                     <div class="lg:col-span-3 relative">
@@ -425,7 +427,7 @@
                         nama_pelanggan: '',
                         no_hp_pelanggan: '',
                         alamat_toko: '',
-                        kode_cabang: '',
+                        kode_cabang: '{{ in_array(auth()->user()->kode_cabang ?? "PST", ["PST", ""], true) ? "" : auth()->user()->kode_cabang }}',
                         kode_salesman: '',
                         limit_pelanggan: '',
                         status_aktif_pelanggan: '1',

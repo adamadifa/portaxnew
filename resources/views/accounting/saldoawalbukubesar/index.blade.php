@@ -42,7 +42,8 @@
         <div class="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs">
             <form method="GET" action="{{ route('saldoawalbukubesar.index') }}">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
-                    <div class="lg:col-span-4 relative">
+                    @if(in_array(auth()->user()->kode_cabang ?? 'PST', ['PST', ''], true))
+<div class="lg:col-span-4 relative">
                         <select name="kode_cabang"
                                 class="w-full h-[34px] px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)]">
                             <option value="">Semua Cabang</option>
@@ -53,6 +54,7 @@
                             @endforeach
                         </select>
                     </div>
+@endif
 
                     <div class="lg:col-span-3 relative">
                         <select name="bulan"
