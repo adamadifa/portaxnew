@@ -20,7 +20,7 @@ class HargaController extends Controller
     {
         $harga = $this->hargaService->getPaginatedList([
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'kode_kategori_salesman' => $request->query('kode_kategori_salesman'),
             'status_aktif_harga' => $request->query('status_aktif_harga'),
         ]);

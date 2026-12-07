@@ -61,12 +61,14 @@
     </div>
 
     <!-- 1. DATA MASTER -->
+    @canany(['cabang.index', 'salesman.index', 'harga.index', 'pelanggan.index', 'suppliermarketing.index'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Data Master
         </div>
         <div class="my-1.5 border-t border-slate-100" x-show="sidebarCollapsed"></div>
         <div class="space-y-0">
+            @can('cabang.index')
             <a href="{{ route('cabang.index') }}" :title="sidebarCollapsed ? 'Cabang' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('cabang.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -82,6 +84,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Cabang</span>
             </a>
+            @endcan
+            @can('salesman.index')
             <a href="{{ route('salesman.index') }}" :title="sidebarCollapsed ? 'Salesman' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('salesman.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -94,6 +98,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Salesman</span>
             </a>
+            @endcan
+            @can('harga.index')
             <a href="{{ route('harga.index') }}" :title="sidebarCollapsed ? 'Harga' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('harga.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -115,6 +121,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Harga Supplier</span>
             </a>
+            @endcan
+            @can('pelanggan.index')
             <a href="{{ route('pelanggan.index') }}" :title="sidebarCollapsed ? 'Pelanggan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('pelanggan.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -127,6 +135,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Pelanggan</span>
             </a>
+            @endcan
+            @can('suppliermarketing.index')
             <a href="{{ route('supplier.index') }}" :title="sidebarCollapsed ? 'Supplier Marketing' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('supplier.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -140,16 +150,20 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Supplier Marketing</span>
             </a>
+            @endcan
         </div>
     </div>
+    @endcanany
 
     <!-- 2. GUDANG -->
+    @canany(['sagudangcabang.index', 'suratjalancbg.index', 'reject.index', 'repackcbg.index', 'gantibarangcbg.index', 'gc.goodstok'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Gudang
         </div>
         <div class="my-1.5 border-t border-slate-100" x-show="sidebarCollapsed"></div>
         <div class="space-y-0">
+            @can('sagudangcabang.index')
             <a href="{{ route('sagudangcabang.index') }}" :title="sidebarCollapsed ? 'Saldo Awal' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('sagudangcabang.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -161,6 +175,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Saldo Awal</span>
             </a>
+            @endcan
+            @can('suratjalancbg.index')
             <a href="{{ route('suratjalancbg.index') }}" :title="sidebarCollapsed ? 'Surat Jalan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('suratjalancbg.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -172,6 +188,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Surat Jalan</span>
             </a>
+            @endcan
+            @can('reject.index')
             <a href="{{ route('reject.index') }}" :title="sidebarCollapsed ? 'Reject' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('reject.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -183,6 +201,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Reject</span>
             </a>
+            @endcan
+            @can('repackcbg.index')
             <a href="{{ route('repackcbg.index') }}" :title="sidebarCollapsed ? 'Repack' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('repackcbg.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -195,6 +215,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Repack</span>
             </a>
+            @endcan
+            @can('gantibarangcbg.index')
             <a href="{{ route('gantibarangcbg.index') }}" :title="sidebarCollapsed ? 'Ganti Barang' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('gantibarangcbg.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -205,6 +227,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Ganti Barang</span>
             </a>
+            @endcan
+            @canany(['gc.goodstok', 'gc.badstok', 'gc.rekappersediaan'])
             <a href="{{ route('laporangudangcabang.index') }}" :title="sidebarCollapsed ? 'Laporan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('laporangudangcabang.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -218,16 +242,20 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Laporan</span>
             </a>
+            @endcanany
         </div>
     </div>
+    @endcanany
 
     <!-- 3. MARKETING -->
+    @canany(['penjualan.index', 'pembelianmarketing.index', 'retur.index', 'mkt.penjualan'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Marketing
         </div>
         <div class="my-1.5 border-t border-slate-100" x-show="sidebarCollapsed"></div>
         <div class="space-y-0">
+            @can('penjualan.index')
             <a href="{{ route('penjualan.index') }}" :title="sidebarCollapsed ? 'Penjualan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('penjualan.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -240,6 +268,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Penjualan</span>
             </a>
+            @endcan
+            @can('pembelianmarketing.index')
             <a href="{{ route('pembelianmarketing.index') }}" :title="sidebarCollapsed ? 'Pembelian' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('pembelianmarketing.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -252,6 +282,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Pembelian</span>
             </a>
+            @endcan
+            @can('retur.index')
             <a href="{{ route('retur.index') }}" :title="sidebarCollapsed ? 'Retur' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('retur.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -262,6 +294,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Retur</span>
             </a>
+            @endcan
+            @can('mkt.penjualan')
             <a href="{{ route('laporanmarketing.index') }}" :title="sidebarCollapsed ? 'Laporan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('laporanmarketing.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -274,16 +308,20 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Laporan</span>
             </a>
+            @endcan
         </div>
     </div>
+    @endcanany
 
     <!-- 4. KEUANGAN -->
+    @canany(['sakasbesar.index', 'kaskecil.index', 'mutasibank.index', 'keu.kaskecil', 'keu.ledger', 'keu.saldokasbesar'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Keuangan
         </div>
         <div class="my-1.5 border-t border-slate-100" x-show="sidebarCollapsed"></div>
         <div class="space-y-0">
+            @can('sakasbesar.index')
             <a href="{{ route('sakasbesar.index') }}" :title="sidebarCollapsed ? 'Saldo Awal Kas Besar' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('sakasbesar.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -300,6 +338,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Saldo Awal Kas Besar</span>
             </a>
+            @endcan
+            @can('kaskecil.index')
             <a href="{{ route('kaskecil.index') }}" :title="sidebarCollapsed ? 'Kas Kecil' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('kaskecil.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -311,6 +351,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Kas Kecil</span>
             </a>
+            @endcan
+            @can('mutasibank.index')
             <a href="{{ route('mutasibank.index') }}" :title="sidebarCollapsed ? 'Mutasi Bank' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('mutasibank.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -321,6 +363,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Mutasi Bank</span>
             </a>
+            @endcan
+            @canany(['keu.kaskecil', 'keu.ledger', 'keu.saldokasbesar'])
             <a href="{{ route('laporankeuangan.index') }}" :title="sidebarCollapsed ? 'Laporan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('laporankeuangan.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -333,16 +377,20 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Laporan</span>
             </a>
+            @endcanany
         </div>
     </div>
+    @endcanany
 
     <!-- 5. ACCOUNTING -->
+    @canany(['coa.index', 'saldoawalbukubesar.index', 'jurnalumum.index', 'lk.bukubesar', 'akt.jurnalumum'])
     <div>
         <div class="px-2.5 mb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider" x-show="!sidebarCollapsed">
             Accounting
         </div>
         <div class="my-1.5 border-t border-slate-100" x-show="sidebarCollapsed"></div>
         <div class="space-y-0">
+            @can('coa.index')
             <a href="{{ route('coa.index') }}" :title="sidebarCollapsed ? 'COA' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('coa.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -356,6 +404,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">COA</span>
             </a>
+            @endcan
+            @can('saldoawalbukubesar.index')
             <a href="{{ route('saldoawalbukubesar.index') }}" :title="sidebarCollapsed ? 'Saldo Awal Buku Besar' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('saldoawalbukubesar.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -369,6 +419,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Saldo Awal Buku Besar</span>
             </a>
+            @endcan
+            @can('jurnalumum.index')
             <a href="{{ route('jurnalumum.index') }}" :title="sidebarCollapsed ? 'Jurnal Umum' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('jurnalumum.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -380,6 +432,8 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Jurnal Umum</span>
             </a>
+            @endcan
+            @canany(['lk.bukubesar', 'akt.jurnalumum'])
             <a href="{{ route('laporanaccounting.index') }}" :title="sidebarCollapsed ? 'Laporan' : ''"
                class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl {{ request()->routeIs('laporanaccounting.*') ? 'bg-blue-50 text-blue-600 font-bold' : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50 font-medium' }} text-[13px] transition-colors group"
                :class="{ 'justify-center px-0': sidebarCollapsed }">
@@ -393,8 +447,10 @@
                 </svg>
                 <span x-show="!sidebarCollapsed" class="whitespace-nowrap truncate">Laporan</span>
             </a>
+            @endcanany
         </div>
     </div>
+    @endcanany
 </nav>
 
 <!-- Section: Setting & Lainnya -->
@@ -419,6 +475,7 @@
         <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Profil Saya</span>
     </a>
 
+    @hasanyrole('super admin|administrator')
     <!-- User Management & Setting (tabler: users) -->
     <a href="{{ route('users.index') }}" 
        :title="sidebarCollapsed ? 'Data Users' : ''"
@@ -472,4 +529,5 @@
         </svg>
         <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Daftar Hak Akses</span>
     </a>
+    @endhasanyrole
 </nav>

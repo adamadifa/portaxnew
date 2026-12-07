@@ -29,12 +29,12 @@ class LaporanMarketingController extends Controller
     public function cetakPenjualan(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $penjualan = $this->service->getPenjualan(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman'),
             $request->input('kode_pelanggan'),
             $request->input('jenis_transaksi')
@@ -46,12 +46,12 @@ class LaporanMarketingController extends Controller
     public function cetakRekapPenjualan(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $rekap = $this->service->getRekapPenjualan(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman')
         );
 
@@ -61,12 +61,12 @@ class LaporanMarketingController extends Controller
     public function cetakKasBesar(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $kasbesar = $this->service->getKasBesar(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman')
         );
 
@@ -76,12 +76,12 @@ class LaporanMarketingController extends Controller
     public function cetakRetur(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $retur = $this->service->getRetur(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman'),
             $request->input('jenis_retur')
         );
@@ -92,12 +92,12 @@ class LaporanMarketingController extends Controller
     public function cetakTunaiKredit(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $tk = $this->service->getTunaiKredit(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman')
         );
 
@@ -107,12 +107,12 @@ class LaporanMarketingController extends Controller
     public function cetakKartuPiutang(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $salesman = $this->findSalesman($request->input('kode_salesman'));
         $kartupiutang = $this->service->getKartuPiutang(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_salesman'),
             $request->input('kode_pelanggan')
         );
@@ -123,14 +123,14 @@ class LaporanMarketingController extends Controller
     public function cetakPembelian(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $supplier = $request->filled('kode_supplier')
             ? SupplierMarketing::where('kode_supplier', $request->input('kode_supplier'))->first()
             : null;
         $pembelian = $this->service->getPembelian(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_supplier')
         );
 
@@ -140,14 +140,14 @@ class LaporanMarketingController extends Controller
     public function cetakKartuHutang(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $supplier = $request->filled('kode_supplier')
             ? SupplierMarketing::where('kode_supplier', $request->input('kode_supplier'))->first()
             : null;
         $kartuhutang = $this->service->getKartuHutang(
             $data['dari'],
             $data['sampai'],
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_supplier')
         );
 

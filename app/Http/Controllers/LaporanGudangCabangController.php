@@ -33,7 +33,7 @@ class LaporanGudangCabangController extends Controller
         ]);
 
         $data = $this->service->getPersediaanKartu(
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_produk'),
             $request->input('dari'),
             $request->input('sampai'),
@@ -58,7 +58,7 @@ class LaporanGudangCabangController extends Controller
         ]);
 
         $data = $this->service->getPersediaanKartu(
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_produk'),
             $request->input('dari'),
             $request->input('sampai'),
@@ -82,7 +82,7 @@ class LaporanGudangCabangController extends Controller
         ]);
 
         $data = $this->service->getRekapPersediaan(
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('dari'),
             $request->input('sampai')
         );
@@ -105,7 +105,7 @@ class LaporanGudangCabangController extends Controller
         ]);
 
         $data = $this->service->getPersediaanKartu(
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('kode_produk'),
             $request->input('dari'),
             $request->input('sampai'),
@@ -130,7 +130,7 @@ class LaporanGudangCabangController extends Controller
         ]);
 
         $data = $this->service->getRekapPersediaan(
-            $request->input('kode_cabang'),
+            $this->scopedCabang($request->input('kode_cabang')),
             $request->input('dari'),
             $request->input('sampai')
         );

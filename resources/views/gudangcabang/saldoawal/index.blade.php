@@ -146,8 +146,8 @@
                         <select name="kondisi"
                                 class="w-full h-[34px] pl-8 pr-7 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--theme-color-1)]/20 focus:border-[var(--theme-color-1)] transition">
                             <option value="">Semua Kondisi</option>
-                            <option value="G" {{ request('kondisi') === 'G' ? 'selected' : '' }}>Good (G)</option>
-                            <option value="B" {{ request('kondisi') === 'B' ? 'selected' : '' }}>Bad (B)</option>
+                            <option value="GS" {{ request('kondisi') === 'GS' ? 'selected' : '' }}>Good Stok (GS)</option>
+                            <option value="BS" {{ request('kondisi') === 'BS' ? 'selected' : '' }}>Bad Stok (BS)</option>
                         </select>
                         <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
@@ -225,10 +225,10 @@
                                     {{ $d->tahun }}
                                 </td>
                                 <td class="py-1.5 px-3 text-center">
-                                    @if ($d->kondisi === 'G')
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700">Good (G)</span>
+                                    @if (in_array($d->kondisi, ['GS', 'G'], true))
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700">Good Stok ({{ $d->kondisi }})</span>
                                     @else
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700">Bad (B)</span>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700">Bad Stok ({{ $d->kondisi }})</span>
                                     @endif
                                 </td>
                                 <td class="py-1.5 px-3 text-right font-mono-num text-slate-700">
@@ -451,8 +451,8 @@
                                                 @change="validate('kondisi')"
                                                 :class="(form.touched.kondisi && form.errors.kondisi) ? 'border-rose-500 ring-1 ring-rose-500' : 'border-slate-200 focus:border-[var(--theme-color-1)] focus:ring-[var(--theme-color-1)]/20'"
                                                 class="w-full h-[36px] pl-9 pr-8 text-xs font-semibold rounded-lg border bg-white text-slate-800 appearance-none cursor-pointer focus:outline-hidden focus:ring-2 transition">
-                                            <option value="G">Good (G)</option>
-                                            <option value="B">Bad (B)</option>
+                                            <option value="GS">Good Stok (GS)</option>
+                                            <option value="BS">Bad Stok (BS)</option>
                                         </select>
                                         <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
                                             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
@@ -566,7 +566,7 @@
                     kode_cabang: '',
                     bulan: '{{ date('n') }}',
                     tahun: '{{ date('Y') }}',
-                    kondisi: 'G',
+                    kondisi: 'GS',
                     quantities: {},
                     touched: {},
                     errors: {},
@@ -585,7 +585,7 @@
                         kode_cabang: '',
                         bulan: '{{ date('n') }}',
                         tahun: '{{ date('Y') }}',
-                        kondisi: 'G',
+                        kondisi: 'GS',
                         quantities: {},
                         touched: {},
                         errors: {},

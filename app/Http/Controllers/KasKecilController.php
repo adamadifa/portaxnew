@@ -18,7 +18,7 @@ class KasKecilController extends Controller
     {
         $kaskecil = $this->service->getPaginatedList([
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'debet_kredit' => $request->query('debet_kredit'),
             'dari' => $request->query('dari'),
             'sampai' => $request->query('sampai'),

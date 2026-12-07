@@ -21,7 +21,7 @@ class PenjualanController extends Controller
     {
         $penjualan = $this->service->getPaginatedList([
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'kode_salesman' => $request->query('kode_salesman'),
             'jenis_transaksi' => $request->query('jenis_transaksi'),
             'dari' => $request->query('dari'),

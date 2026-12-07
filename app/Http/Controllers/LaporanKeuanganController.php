@@ -28,9 +28,9 @@ class LaporanKeuanganController extends Controller
     public function cetakKasKecil(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
         $coa = $request->filled('kode_akun') ? Coa::where('kode_akun', $request->input('kode_akun'))->first() : null;
-        $kaskecil = $this->service->getKasKecil($data['dari'], $data['sampai'], $request->input('kode_cabang'), $request->input('kode_akun'));
+        $kaskecil = $this->service->getKasKecil($data['dari'], $data['sampai'], $this->scopedCabang($request->input('kode_cabang')), $request->input('kode_akun'));
 
         return $this->renderReport('keuangan.laporan.kaskecil_cetak', 'laporan_kaskecil', $request, compact('kaskecil', 'cabang', 'coa') + $data);
     }
@@ -57,8 +57,8 @@ class LaporanKeuanganController extends Controller
     public function cetakSaldoKasBesar(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
-        $res = $this->service->getSaldoKasBesar($data['dari'], $data['sampai'], $request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
+        $res = $this->service->getSaldoKasBesar($data['dari'], $data['sampai'], $this->scopedCabang($request->input('kode_cabang')));
 
         return $this->renderReport('keuangan.laporan.saldokasbesar_cetak', 'laporan_saldo_kasbesar', $request, $res + compact('cabang') + $data);
     }
@@ -66,8 +66,8 @@ class LaporanKeuanganController extends Controller
     public function cetakRekapBg(Request $request): View|Response
     {
         $data = $this->validatedRange($request);
-        $cabang = $this->findCabang($request->input('kode_cabang'));
-        $rekapbg = $this->service->getRekapBg($data['dari'], $data['sampai'], $request->input('kode_cabang'));
+        $cabang = $this->findCabang($this->scopedCabang($request->input('kode_cabang')));
+        $rekapbg = $this->service->getRekapBg($data['dari'], $data['sampai'], $this->scopedCabang($request->input('kode_cabang')));
 
         return $this->renderReport('keuangan.laporan.rekapbg_cetak', 'laporan_rekap_bg', $request, compact('rekapbg', 'cabang') + $data);
     }

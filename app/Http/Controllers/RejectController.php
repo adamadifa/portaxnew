@@ -18,7 +18,7 @@ class RejectController extends Controller
     {
         $reject = $this->service->getPaginatedList(['RG', 'RM', 'RP'], [
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'jenis_mutasi' => $request->query('jenis_mutasi'),
             'dari' => $request->query('dari'),
             'sampai' => $request->query('sampai'),

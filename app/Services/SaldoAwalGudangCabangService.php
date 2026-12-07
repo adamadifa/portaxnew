@@ -49,8 +49,8 @@ class SaldoAwalGudangCabangService
     {
         return [
             'total' => SaldoAwalGudangCabang::count(),
-            'good' => SaldoAwalGudangCabang::where('kondisi', 'G')->count(),
-            'bad' => SaldoAwalGudangCabang::where('kondisi', 'B')->count(),
+            'good' => SaldoAwalGudangCabang::whereIn('kondisi', ['GS', 'G'])->count(),
+            'bad' => SaldoAwalGudangCabang::whereIn('kondisi', ['BS', 'B'])->count(),
             'total_qty' => (int) DetailSaldoAwalGudangCabang::sum('jumlah'),
         ];
     }

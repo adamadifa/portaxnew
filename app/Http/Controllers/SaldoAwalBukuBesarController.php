@@ -17,7 +17,7 @@ class SaldoAwalBukuBesarController extends Controller
     public function index(Request $request): View
     {
         $saldoawal = $this->service->getPaginatedList([
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'bulan' => $request->query('bulan'),
             'tahun' => $request->query('tahun'),
         ]);

@@ -45,57 +45,59 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Data Master
-    Route::resource('cabang', CabangController::class)->except(['create', 'edit', 'show']);
-    Route::resource('salesman', SalesmanController::class)->except(['create', 'edit', 'show']);
-    Route::resource('harga', HargaController::class)->except(['create', 'edit', 'show']);
-    Route::resource('hargasupplier', HargaSupplierController::class)->except(['create', 'edit', 'show']);
-    Route::resource('pelanggan', PelangganController::class)->except(['create', 'edit', 'show']);
-    Route::resource('supplier', SupplierMarketingController::class)->except(['create', 'edit', 'show']);
+    Route::resource('cabang', CabangController::class)->except(['create', 'edit', 'show'])->middleware('can:cabang.index');
+    Route::resource('salesman', SalesmanController::class)->except(['create', 'edit', 'show'])->middleware('can:salesman.index');
+    Route::resource('harga', HargaController::class)->except(['create', 'edit', 'show'])->middleware('can:harga.index');
+    Route::resource('hargasupplier', HargaSupplierController::class)->except(['create', 'edit', 'show'])->middleware('can:harga.index');
+    Route::resource('pelanggan', PelangganController::class)->except(['create', 'edit', 'show'])->middleware('can:pelanggan.index');
+    Route::resource('supplier', SupplierMarketingController::class)->except(['create', 'edit', 'show'])->middleware('can:suppliermarketing.index');
 
     // Gudang Cabang
-    Route::resource('sagudangcabang', SaldoAwalGudangCabangController::class)->except(['create', 'edit', 'show']);
-    Route::resource('suratjalancbg', SuratJalanCabangController::class)->except(['create', 'edit', 'show']);
-    Route::resource('reject', RejectController::class)->except(['create', 'edit', 'show']);
-    Route::resource('repackcbg', RepackCabangController::class)->except(['create', 'edit', 'show']);
-    Route::resource('gantibarangcbg', GantiBarangCabangController::class)->except(['create', 'edit', 'show']);
+    Route::resource('sagudangcabang', SaldoAwalGudangCabangController::class)->except(['create', 'edit', 'show'])->middleware('can:sagudangcabang.index');
+    Route::resource('suratjalancbg', SuratJalanCabangController::class)->except(['create', 'edit', 'show'])->middleware('can:suratjalancbg.index');
+    Route::resource('reject', RejectController::class)->except(['create', 'edit', 'show'])->middleware('can:reject.index');
+    Route::resource('repackcbg', RepackCabangController::class)->except(['create', 'edit', 'show'])->middleware('can:repackcbg.index');
+    Route::resource('gantibarangcbg', GantiBarangCabangController::class)->except(['create', 'edit', 'show'])->middleware('can:gantibarangcbg.index');
 
     Route::controller(LaporanGudangCabangController::class)->prefix('laporangudangcabang')->name('laporangudangcabang.')->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::post('/cetakpersediaangs', 'cetakPersediaanGs')->name('cetakpersediaangs');
-        Route::post('/cetakpersediaanbs', 'cetakPersediaanBs')->name('cetakpersediaanbs');
-        Route::post('/cetakrekappersediaan', 'cetakRekapPersediaan')->name('cetakrekappersediaan');
-        Route::post('/cetakmutasidpb', 'cetakMutasiDpb')->name('cetakmutasidpb');
-        Route::post('/cetakrekonsiliasibj', 'cetakRekonsiliasiBj')->name('cetakrekonsiliasibj');
+        Route::get('/', 'index')->name('index')->middleware('can:gc.goodstok');
+        Route::post('/cetakpersediaangs', 'cetakPersediaanGs')->name('cetakpersediaangs')->middleware('can:gc.goodstok');
+        Route::post('/cetakpersediaanbs', 'cetakPersediaanBs')->name('cetakpersediaanbs')->middleware('can:gc.badstok');
+        Route::post('/cetakrekappersediaan', 'cetakRekapPersediaan')->name('cetakrekappersediaan')->middleware('can:gc.rekappersediaan');
+        Route::post('/cetakmutasidpb', 'cetakMutasiDpb')->name('cetakmutasidpb')->middleware('can:gc.mutasidpb');
+        Route::post('/cetakrekonsiliasibj', 'cetakRekonsiliasiBj')->name('cetakrekonsiliasibj')->middleware('can:gc.rekonsiliasibj');
     });
 
-    // User Management
-    Route::resource('users', UserController::class);
-
-    // Roles & Permission Setup
-    Route::get('roles/{role}/permissions', [RoleController::class, 'createRolePermission'])->name('roles.create-permission');
-    Route::post('roles/{role}/permissions', [RoleController::class, 'storeRolePermission'])->name('roles.store-permission');
-    Route::resource('roles', RoleController::class);
-
-    // Permission Groups & Permissions
-    Route::resource('permission-groups', PermissionGroupController::class);
-    Route::resource('permissions', PermissionController::class);
+    // User Management, Roles & Permissions (Super Admin / Administrator only)
+    Route::middleware('role:super admin|administrator')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::get('roles/{role}/permissions', [RoleController::class, 'createRolePermission'])->name('roles.create-permission');
+        Route::post('roles/{role}/permissions', [RoleController::class, 'storeRolePermission'])->name('roles.store-permission');
+        Route::resource('roles', RoleController::class);
+        Route::resource('permission-groups', PermissionGroupController::class);
+        Route::resource('permissions', PermissionController::class);
+    });
     // Marketing
-    Route::get('penjualan/{penjualan}/cetakfaktur', [PenjualanController::class, 'cetakFaktur'])->name('penjualan.cetakfaktur');
-    Route::get('penjualan/{penjualan}/cetaksuratjalan/{type}', [PenjualanController::class, 'cetakSuratJalan'])->name('penjualan.cetaksuratjalan');
-    Route::put('penjualan/{penjualan}/batalfaktur', [PenjualanController::class, 'batalFaktur'])->name('penjualan.batalfaktur');
-    Route::post('penjualan/{penjualan}/pembayaran', [PenjualanController::class, 'storePembayaran'])->name('penjualan.pembayaran.store');
-    Route::delete('penjualan/pembayaran/{pembayaran}', [PenjualanController::class, 'destroyPembayaran'])->name('penjualan.pembayaran.destroy');
-    Route::post('penjualan/{penjualan}/giro', [PenjualanController::class, 'storeGiro'])->name('penjualan.giro.store');
-    Route::delete('penjualan/giro/{giro}', [PenjualanController::class, 'destroyGiro'])->name('penjualan.giro.destroy');
-    Route::post('penjualan/{penjualan}/transfer', [PenjualanController::class, 'storeTransfer'])->name('penjualan.transfer.store');
-    Route::delete('penjualan/transfer/{transfer}', [PenjualanController::class, 'destroyTransfer'])->name('penjualan.transfer.destroy');
-    Route::resource('penjualan', PenjualanController::class);
-    Route::post('pembelianmarketing/{pembelianmarketing}/pembayaran', [PembelianMarketingController::class, 'storePembayaran'])->name('pembelianmarketing.pembayaran.store');
-    Route::delete('pembelianmarketing/pembayaran/{pembayaran}', [PembelianMarketingController::class, 'destroyPembayaran'])->name('pembelianmarketing.pembayaran.destroy');
-    Route::resource('pembelianmarketing', PembelianMarketingController::class);
-    Route::resource('retur', ReturController::class)->except(['edit', 'update']);
+    Route::middleware('can:penjualan.index')->group(function () {
+        Route::get('penjualan/{penjualan}/cetakfaktur', [PenjualanController::class, 'cetakFaktur'])->name('penjualan.cetakfaktur');
+        Route::get('penjualan/{penjualan}/cetaksuratjalan/{type}', [PenjualanController::class, 'cetakSuratJalan'])->name('penjualan.cetaksuratjalan');
+        Route::put('penjualan/{penjualan}/batalfaktur', [PenjualanController::class, 'batalFaktur'])->name('penjualan.batalfaktur');
+        Route::post('penjualan/{penjualan}/pembayaran', [PenjualanController::class, 'storePembayaran'])->name('penjualan.pembayaran.store');
+        Route::delete('penjualan/pembayaran/{pembayaran}', [PenjualanController::class, 'destroyPembayaran'])->name('penjualan.pembayaran.destroy');
+        Route::post('penjualan/{penjualan}/giro', [PenjualanController::class, 'storeGiro'])->name('penjualan.giro.store');
+        Route::delete('penjualan/giro/{giro}', [PenjualanController::class, 'destroyGiro'])->name('penjualan.giro.destroy');
+        Route::post('penjualan/{penjualan}/transfer', [PenjualanController::class, 'storeTransfer'])->name('penjualan.transfer.store');
+        Route::delete('penjualan/transfer/{transfer}', [PenjualanController::class, 'destroyTransfer'])->name('penjualan.transfer.destroy');
+        Route::resource('penjualan', PenjualanController::class);
+    });
+    Route::middleware('can:pembelianmarketing.index')->group(function () {
+        Route::post('pembelianmarketing/{pembelianmarketing}/pembayaran', [PembelianMarketingController::class, 'storePembayaran'])->name('pembelianmarketing.pembayaran.store');
+        Route::delete('pembelianmarketing/pembayaran/{pembayaran}', [PembelianMarketingController::class, 'destroyPembayaran'])->name('pembelianmarketing.pembayaran.destroy');
+        Route::resource('pembelianmarketing', PembelianMarketingController::class);
+    });
+    Route::resource('retur', ReturController::class)->except(['edit', 'update'])->middleware('can:retur.index');
 
-    Route::controller(LaporanMarketingController::class)->prefix('laporanmarketing')->name('laporanmarketing.')->group(function () {
+    Route::controller(LaporanMarketingController::class)->prefix('laporanmarketing')->name('laporanmarketing.')->middleware('can:mkt.penjualan')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/cetakpenjualan', 'cetakPenjualan')->name('cetakpenjualan');
         Route::post('/cetakrekappenjualan', 'cetakRekapPenjualan')->name('cetakrekappenjualan');
@@ -108,29 +110,29 @@ Route::middleware('auth')->group(function () {
     });
 
     // Keuangan
-    Route::resource('sakasbesar', SaldoAwalKasBesarController::class)->except(['create', 'edit', 'show']);
-    Route::resource('kaskecil', KasKecilController::class)->except(['create', 'edit', 'show']);
-    Route::resource('mutasibank', MutasiBankController::class)->except(['create', 'edit', 'show']);
+    Route::resource('sakasbesar', SaldoAwalKasBesarController::class)->except(['create', 'edit', 'show'])->middleware('can:sakasbesar.index');
+    Route::resource('kaskecil', KasKecilController::class)->except(['create', 'edit', 'show'])->middleware('can:kaskecil.index');
+    Route::resource('mutasibank', MutasiBankController::class)->except(['create', 'edit', 'show'])->middleware('can:mutasibank.index');
 
     Route::controller(LaporanKeuanganController::class)->prefix('laporankeuangan')->name('laporankeuangan.')->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::post('/cetakkaskecil', 'cetakKasKecil')->name('cetakkaskecil');
-        Route::post('/cetakledger', 'cetakLedger')->name('cetakledger');
-        Route::post('/cetakrekapledger', 'cetakRekapLedger')->name('cetakrekapledger');
-        Route::post('/cetaksaldokasbesar', 'cetakSaldoKasBesar')->name('cetaksaldokasbesar');
-        Route::post('/cetakrekapbg', 'cetakRekapBg')->name('cetakrekapbg');
+        Route::get('/', 'index')->name('index')->middleware('can:keu.kaskecil');
+        Route::post('/cetakkaskecil', 'cetakKasKecil')->name('cetakkaskecil')->middleware('can:keu.kaskecil');
+        Route::post('/cetakledger', 'cetakLedger')->name('cetakledger')->middleware('can:keu.ledger');
+        Route::post('/cetakrekapledger', 'cetakRekapLedger')->name('cetakrekapledger')->middleware('can:keu.ledger');
+        Route::post('/cetaksaldokasbesar', 'cetakSaldoKasBesar')->name('cetaksaldokasbesar')->middleware('can:keu.saldokasbesar');
+        Route::post('/cetakrekapbg', 'cetakRekapBg')->name('cetakrekapbg')->middleware('can:keu.saldokasbesar');
     });
 
     // Accounting
-    Route::resource('coa', CoaController::class)->except(['create', 'edit', 'show']);
-    Route::resource('saldoawalbukubesar', SaldoAwalBukuBesarController::class);
-    Route::post('/jurnalumum/synccoaportax', [JurnalUmumController::class, 'syncCoaPortax'])->name('jurnalumum.synccoaportax');
-    Route::resource('jurnalumum', JurnalUmumController::class)->except(['create', 'show', 'edit']);
+    Route::resource('coa', CoaController::class)->except(['create', 'edit', 'show'])->middleware('can:coa.index');
+    Route::resource('saldoawalbukubesar', SaldoAwalBukuBesarController::class)->middleware('can:saldoawalbukubesar.index');
+    Route::post('/jurnalumum/synccoaportax', [JurnalUmumController::class, 'syncCoaPortax'])->name('jurnalumum.synccoaportax')->middleware('can:jurnalumum.index');
+    Route::resource('jurnalumum', JurnalUmumController::class)->except(['create', 'show', 'edit'])->middleware('can:jurnalumum.index');
     Route::prefix('laporanaccounting')->name('laporanaccounting.')->controller(LaporanAccountingController::class)->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::post('/cetakjurnalumum', 'cetakJurnalUmum')->name('cetakjurnalumum');
-        Route::post('/cetakbukubesar', 'cetakBukuBesar')->name('cetakbukubesar');
-        Route::post('/cetakbiaya', 'cetakBiaya')->name('cetakbiaya');
+        Route::get('/', 'index')->name('index')->middleware('can:lk.bukubesar');
+        Route::post('/cetakjurnalumum', 'cetakJurnalUmum')->name('cetakjurnalumum')->middleware('can:akt.jurnalumum');
+        Route::post('/cetakbukubesar', 'cetakBukuBesar')->name('cetakbukubesar')->middleware('can:lk.bukubesar');
+        Route::post('/cetakbiaya', 'cetakBiaya')->name('cetakbiaya')->middleware('can:lk.bukubesar');
     });
 });
 

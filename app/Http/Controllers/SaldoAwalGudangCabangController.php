@@ -20,7 +20,7 @@ class SaldoAwalGudangCabangController extends Controller
             'bulan' => $request->query('bulan'),
             'tahun' => $request->query('tahun'),
             'kondisi' => $request->query('kondisi'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
         ]);
 
         $cabangs = $this->service->getAllCabang();
@@ -35,7 +35,7 @@ class SaldoAwalGudangCabangController extends Controller
         $validated = $request->validate([
             'bulan' => ['required', 'integer', 'between:1,12'],
             'tahun' => ['required', 'integer', 'min:2020', 'max:2099'],
-            'kondisi' => ['required', 'in:G,B'],
+            'kondisi' => ['required', 'in:GS,BS'],
             'kode_cabang' => ['required', 'string', 'exists:cabang,kode_cabang'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.kode_produk' => ['required', 'string', 'exists:produk,kode_produk'],
@@ -59,7 +59,7 @@ class SaldoAwalGudangCabangController extends Controller
         $validated = $request->validate([
             'bulan' => ['required', 'integer', 'between:1,12'],
             'tahun' => ['required', 'integer', 'min:2020', 'max:2099'],
-            'kondisi' => ['required', 'in:G,B'],
+            'kondisi' => ['required', 'in:GS,BS'],
             'kode_cabang' => ['required', 'string', 'exists:cabang,kode_cabang'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.kode_produk' => ['required', 'string', 'exists:produk,kode_produk'],

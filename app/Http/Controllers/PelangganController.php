@@ -20,7 +20,7 @@ class PelangganController extends Controller
     {
         $pelanggan = $this->pelangganService->getPaginatedList([
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'kode_salesman' => $request->query('kode_salesman'),
             'status_aktif_pelanggan' => $request->query('status_aktif_pelanggan'),
         ]);

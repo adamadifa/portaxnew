@@ -107,10 +107,12 @@ class LaporanGudangCabangService
         $tahun = date('Y', strtotime($dari));
         $awalBulan = sprintf('%04d-%02d-01', (int) $tahun, $bulan);
 
+        $saKondisiValues = $kondisi === 'G' ? ['GS', 'G'] : ['BS', 'B'];
+
         $ceksaldo = SaldoAwalGudangCabang::where('kode_cabang', $kodeCabang)
             ->where('bulan', $bulan)
             ->where('tahun', $tahun)
-            ->where('kondisi', $kondisi)
+            ->whereIn('kondisi', $saKondisiValues)
             ->first();
 
         $saldoAwalBulan = (int) DetailSaldoAwalGudangCabang::query()
@@ -118,7 +120,7 @@ class LaporanGudangCabangService
             ->where('gudang_cabang_saldoawal.kode_cabang', $kodeCabang)
             ->where('gudang_cabang_saldoawal.bulan', $bulan)
             ->where('gudang_cabang_saldoawal.tahun', $tahun)
-            ->where('gudang_cabang_saldoawal.kondisi', $kondisi)
+            ->whereIn('gudang_cabang_saldoawal.kondisi', $saKondisiValues)
             ->where('gudang_cabang_saldoawal_detail.kode_produk', $kodeProduk)
             ->sum('gudang_cabang_saldoawal_detail.jumlah');
 
@@ -259,8 +261,8 @@ class LaporanGudangCabangService
 
         $rows = $produks->map(function ($p) use ($saldoMap, $mutasiMap) {
             $saGroup = $saldoMap->get($p->kode_produk, collect());
-            $saGood = (int) optional($saGroup->firstWhere('kondisi', 'G'))->total;
-            $saBad = (int) optional($saGroup->firstWhere('kondisi', 'B'))->total;
+            $saGood = (int) (optional($saGroup->firstWhere('kondisi', 'GS'))->total ?? optional($saGroup->firstWhere('kondisi', 'G'))->total);
+            $saBad = (int) (optional($saGroup->firstWhere('kondisi', 'BS'))->total ?? optional($saGroup->firstWhere('kondisi', 'B'))->total);
             $m = $mutasiMap->get($p->kode_produk);
 
             return (object) [

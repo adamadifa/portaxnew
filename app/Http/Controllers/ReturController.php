@@ -18,7 +18,7 @@ class ReturController extends Controller
     {
         $retur = $this->service->getPaginatedList([
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'jenis_retur' => $request->query('jenis_retur'),
             'dari' => $request->query('dari'),
             'sampai' => $request->query('sampai'),

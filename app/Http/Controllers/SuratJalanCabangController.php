@@ -18,7 +18,7 @@ class SuratJalanCabangController extends Controller
     {
         $suratjalan = $this->service->getPaginatedList(['SJ'], [
             'search' => $request->query('search'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'dari' => $request->query('dari'),
             'sampai' => $request->query('sampai'),
         ]);

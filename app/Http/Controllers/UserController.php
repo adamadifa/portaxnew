@@ -25,7 +25,7 @@ class UserController extends Controller
         $users = $this->userService->getPaginatedList([
             'search' => $request->query('search'),
             'role' => $request->query('role'),
-            'kode_cabang' => $request->query('kode_cabang'),
+            'kode_cabang' => $this->scopedCabang($request->query('kode_cabang')),
             'status' => $request->query('status'),
         ]);
         $roles = $this->roleService->getAllRoles();

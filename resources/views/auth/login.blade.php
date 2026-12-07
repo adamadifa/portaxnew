@@ -64,12 +64,12 @@
                         <div>
                             <div class="relative">
                                 <input id="email" 
-                                       type="email" 
+                                       type="text" 
                                        name="email" 
                                        value="{{ old('email', 'admin@portax.test') }}" 
                                        required 
                                        autofocus 
-                                       placeholder="alesiakarpova@mail.com" 
+                                       placeholder="Username atau Email" 
                                        autocomplete="username"
                                        class="w-full px-4 py-3.5 bg-white rounded-xl border border-slate-200 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all @error('email') border-red-500 @enderror" />
                             </div>
