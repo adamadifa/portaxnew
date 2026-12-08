@@ -41,7 +41,12 @@
             <div class="w-full max-w-[420px] mx-auto my-auto py-8">
                     <!-- Heading -->
                     <div class="text-center mb-8">
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to {{ $companyName }}</h1>
+                        @if ($companyName !== 'Portax')
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-blue-50 text-blue-700 border border-blue-100 mb-3">
+                                {{ $companyName }}
+                            </div>
+                        @endif
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to Portax</h1>
                         <p class="text-sm sm:text-base text-slate-400 mt-2 font-medium">Send, spend and manage smarter</p>
                     </div>
 
