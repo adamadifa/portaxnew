@@ -4,10 +4,11 @@
         
         <div class="flex items-center gap-2.5 min-w-0" :class="{ 'justify-center': sidebarCollapsed }">
             <!-- Avatar -->
-            <div class="w-10 h-10 min-w-10 min-h-10 max-w-10 max-h-10 rounded-full overflow-hidden ring-2 ring-blue-500/20 shrink-0 aspect-square">
-                <img class="w-full h-full object-cover aspect-square" 
-                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80" 
-                     alt="Avatar">
+            <div class="w-10 h-10 min-w-10 min-h-10 max-w-10 max-h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center ring-2 ring-blue-500/20 shrink-0 aspect-square">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
             </div>
             <div class="min-w-0" x-show="!sidebarCollapsed">
                 <div class="flex items-center gap-1.5">

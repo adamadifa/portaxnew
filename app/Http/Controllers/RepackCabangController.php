@@ -25,9 +25,8 @@ class RepackCabangController extends Controller
 
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
-        $stats = $this->service->getStats(['RK']);
 
-        return view('gudangcabang.repack.index', compact('repack', 'cabangs', 'produks', 'stats'));
+        return view('gudangcabang.repack.index', compact('repack', 'cabangs', 'produks'));
     }
 
     public function store(Request $request): RedirectResponse

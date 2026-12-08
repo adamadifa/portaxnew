@@ -36,57 +36,7 @@
             </div>
         </div>
 
-        <!-- 2. STATISTIC CARDS STRIP -->
-        <div class="relative overflow-hidden rounded-xl text-white shadow-xs hover:shadow-md transition duration-200"
-             style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});">
-            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 relative z-10">
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Total Mutasi</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['mutasi']) }}</span>
-                        <span class="text-[10px] text-white/55 block">Transaksi gudang</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="arrow-left-right" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Saldo Awal</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['saldo_awal']) }}</span>
-                        <span class="text-[10px] text-white/55 block">Dokumen periode</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="clipboard-list" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Produk Aktif</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['produk']) }}</span>
-                        <span class="text-[10px] text-white/55 block">SKU termonitor</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="package" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Cabang Terdaftar</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['cabang']) }}</span>
-                        <span class="text-[10px] text-white/55 block">Lokasi gudang</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="building-2" class="w-9 h-9"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. REPORT NAVIGATION + PARAMETER FORM -->
+        <!-- 2. REPORT NAVIGATION + PARAMETER FORM -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
             <!-- Left Menu Card -->
             <div class="lg:col-span-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden">

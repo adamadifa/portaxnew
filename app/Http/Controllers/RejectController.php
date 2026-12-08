@@ -27,9 +27,8 @@ class RejectController extends Controller
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
         $jenisMutasis = $this->service->getJenisMutasiByCodes(['RG', 'RM', 'RP']);
-        $stats = $this->service->getStats(['RG', 'RM', 'RP']);
 
-        return view('gudangcabang.reject.index', compact('reject', 'cabangs', 'produks', 'jenisMutasis', 'stats'));
+        return view('gudangcabang.reject.index', compact('reject', 'cabangs', 'produks', 'jenisMutasis'));
     }
 
     public function store(Request $request): RedirectResponse

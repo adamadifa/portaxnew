@@ -23,9 +23,8 @@ class HargaSupplierController extends Controller
         ]);
 
         $produks = $this->hargaSupplierService->getAvailableProduk();
-        $stats = $this->hargaSupplierService->getStats();
 
-        return view('datamaster.hargasupplier.index', compact('hargasupplier', 'produks', 'stats'));
+        return view('datamaster.hargasupplier.index', compact('hargasupplier', 'produks'));
     }
 
     public function store(StoreHargaSupplierRequest $request): RedirectResponse

@@ -25,9 +25,8 @@ class SaldoAwalGudangCabangController extends Controller
 
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
-        $stats = $this->service->getStats();
 
-        return view('gudangcabang.saldoawal.index', compact('saldoAwal', 'cabangs', 'produks', 'stats'));
+        return view('gudangcabang.saldoawal.index', compact('saldoAwal', 'cabangs', 'produks'));
     }
 
     public function store(Request $request): RedirectResponse

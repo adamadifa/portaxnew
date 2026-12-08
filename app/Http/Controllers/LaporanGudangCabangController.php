@@ -18,9 +18,8 @@ class LaporanGudangCabangController extends Controller
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
         $salesmen = $this->service->getAllSalesman();
-        $stats = $this->service->getStats();
 
-        return view('gudangcabang.laporan.index', compact('cabangs', 'produks', 'salesmen', 'stats'));
+        return view('gudangcabang.laporan.index', compact('cabangs', 'produks', 'salesmen'));
     }
 
     public function cetakPersediaanGs(Request $request): View|Response

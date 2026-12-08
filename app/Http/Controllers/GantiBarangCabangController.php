@@ -25,9 +25,8 @@ class GantiBarangCabangController extends Controller
 
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
-        $stats = $this->service->getStats(['GB']);
 
-        return view('gudangcabang.gantibarang.index', compact('gantibarang', 'cabangs', 'produks', 'stats'));
+        return view('gudangcabang.gantibarang.index', compact('gantibarang', 'cabangs', 'produks'));
     }
 
     public function store(Request $request): RedirectResponse

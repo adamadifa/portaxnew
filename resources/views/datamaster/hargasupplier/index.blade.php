@@ -35,57 +35,7 @@
             </div>
         </div>
 
-        <!-- ================= 2. STATISTIC CARDS STRIP ================= -->
-        <div class="relative overflow-hidden rounded-xl text-white shadow-xs hover:shadow-md transition duration-200"
-             style="background: linear-gradient(135deg, {{ $themeColor1 }}, {{ $themeColor2 }});">
-            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/15 relative z-10">
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Total Item</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['total']) }}</span>
-                        <span class="text-[10px] text-white/55 block">Produk terdata</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="tags" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Rata-Rata Harga</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">Rp {{ number_format($stats['avg_harga'], 0, ',', '.') }}</span>
-                        <span class="text-[10px] text-white/55 block">Per unit produk</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="banknote" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Harga Tertinggi</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">Rp {{ number_format($stats['max_harga'], 0, ',', '.') }}</span>
-                        <span class="text-[10px] text-white/55 block">Nominal maksimal</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="trending-up" class="w-9 h-9"></i>
-                    </div>
-                </div>
-
-                <div class="p-3 sm:p-3.5 flex items-center justify-between group">
-                    <div class="space-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 block">Produk Aktif</span>
-                        <span class="text-lg sm:text-xl font-black text-white font-mono-num block leading-tight">{{ number_format($stats['produk']) }}</span>
-                        <span class="text-[10px] text-white/55 block">SKU terdaftar</span>
-                    </div>
-                    <div class="shrink-0 pl-2 text-white/[0.14] group-hover:text-white/[0.22] transition">
-                        <i data-lucide="package" class="w-9 h-9"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= 3. FILTER TOOLBAR (NO-LABEL) ================= -->
+        <!-- ================= 2. FILTER TOOLBAR (NO-LABEL) ================= -->
         <div class="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs">
             <form method="GET" action="{{ route('hargasupplier.index') }}">
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">

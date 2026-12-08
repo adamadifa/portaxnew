@@ -25,9 +25,8 @@ class SuratJalanCabangController extends Controller
 
         $cabangs = $this->service->getAllCabang();
         $produks = $this->service->getActiveProduk();
-        $stats = $this->service->getStats(['SJ']);
 
-        return view('gudangcabang.suratjalan.index', compact('suratjalan', 'cabangs', 'produks', 'stats'));
+        return view('gudangcabang.suratjalan.index', compact('suratjalan', 'cabangs', 'produks'));
     }
 
     public function store(Request $request): RedirectResponse

@@ -1,4 +1,27 @@
+@php
+    $domain = request()->getHost();
+    $companies = [
+        'intirasapanganpersada.portax.my.id' => 'PT. INTIRASA PANGAN PERSADA',
+        'asiabogordistribusi.portax.my.id' => 'PT. ASIA BOGOR DISTRIBUSI',
+        'suburmakmurutama.portax.my.id' => 'PT. SUBUR MAKMUR UTAMA',
+        'bantenmajujaya.portax.my.id' => 'PT. BANTEN MAJU JAYA',
+        'suburmakmuralami.portax.my.id' => 'PT. SUBUR MAKMUR ALAMI',
+        'garutcahayaperkasa.portax.my.id' => 'PT. GARUT CAHAYA PERKASA',
+        'intisaricapsaicindo.portax.my.id' => 'PT. INTI SARI CAPSAICINDO',
+        'intirasalamisejahtera.portax.my.id' => 'PT. INTIRASA ALAMI SEJAHTERA',
+        'cakrawalapangandistribusi.portax.my.id' => 'PT. CAKRAWALA PANGAN DISTRIBUSI',
+        'langgengkaryaabhinaya.portax.my.id' => 'PT. LANGGENG KARYA ABHINAYA',
+        'rasautamagemilang.portax.my.id' => 'PT. RASA UTAMA GEMILANG',
+        'pangansemarangsejahtera.portax.my.id' => 'PT. PANGAN SEMARANG SEJAHTERA',
+        'makmuranugrahdistribusindo.portax.my.id' => 'PT. MAKMUR ANUGRAH DISTRIBUSINDO',
+        'cahayarianggalunggung.portax.my.id' => 'PT. CAHAYA RIANG GALUNGGUNG',
+        'makmurpermata.portax.my.id' => 'CV. MAKMUR PERMATA',
+    ];
+    $companyName = $companies[$domain] ?? 'Portax';
+@endphp
+
 <x-guest-layout>
+    <x-slot:title>Login | {{ $companyName }}</x-slot:title>
     <div class="min-h-screen w-full bg-white flex flex-col lg:grid lg:grid-cols-12 font-sans selection:bg-blue-500 selection:text-white">
         
         <!-- LEFT PANEL: LOGIN FORM (7 cols on lg) -->
@@ -18,7 +41,7 @@
             <div class="w-full max-w-[420px] mx-auto my-auto py-8">
                     <!-- Heading -->
                     <div class="text-center mb-8">
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to Portax</h1>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to {{ $companyName }}</h1>
                         <p class="text-sm sm:text-base text-slate-400 mt-2 font-medium">Send, spend and manage smarter</p>
                     </div>
 
