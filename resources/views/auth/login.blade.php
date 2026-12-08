@@ -34,19 +34,21 @@
                         <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                     </svg>
                 </div>
-                <span class="text-2xl font-black tracking-tight text-slate-900">Portax<span class="text-blue-600">.</span></span>
+                <span class="{{ $companyName !== 'Portax' ? 'text-base sm:text-lg' : 'text-2xl' }} font-black tracking-tight text-slate-900">{{ $companyName }}<span class="text-blue-600">.</span></span>
             </div>
 
             <!-- Form Section -->
             <div class="w-full max-w-[420px] mx-auto my-auto py-8">
                     <!-- Heading -->
                     <div class="text-center mb-8">
-                        @if ($companyName !== 'Portax')
-                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-blue-50 text-blue-700 border border-blue-100 mb-3">
-                                {{ $companyName }}
-                            </div>
-                        @endif
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to Portax</h1>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Sign in to
+                            @if ($companyName !== 'Portax')
+                                <span class="block text-lg sm:text-xl text-blue-600 mt-1">{{ $companyName }}</span>
+                            @else
+                                Portax
+                            @endif
+                        </h1>
                         <p class="text-sm sm:text-base text-slate-400 mt-2 font-medium">Send, spend and manage smarter</p>
                     </div>
 
@@ -322,7 +324,7 @@
                 <div class="text-center relative z-10 max-w-sm mx-auto">
                     <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">Get better with money</h2>
                     <p class="text-xs sm:text-sm text-blue-100 leading-relaxed opacity-90 mb-6 font-normal">
-                        Portax helps you set saving goals, earn cash back offers, get paychecks up to two days early, and manage tax reports seamlessly.
+                        {{ $companyName }} helps you set saving goals, earn cash back offers, get paychecks up to two days early, and manage tax reports seamlessly.
                     </p>
                     <!-- Indicators -->
                     <div class="flex items-center justify-center gap-1.5">
